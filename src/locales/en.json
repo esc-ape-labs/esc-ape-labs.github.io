@@ -1,0 +1,19 @@
+{
+    "brand": "EscApe Labs",
+    "navigation": {
+      "services": "Services",
+      "portfolio": "Portfolio",
+      "products": "Products",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "hero": {
+      "title": "Build smarter. Deploy better. Operate reliably.",
+      "description": "Practical software engineering, from development to deployment and beyond.",
+      "cta": "Explore Our Services"
+    },
+    "footer": {
+      "tagline": "Building reliable software solutions through engineering.",
+      "copyright": "All rights reserved."
+    }
+  }
