@@ -1,6 +1,29 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import i18n from '../locales'
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import i18n, { messages, type Locale } from '../locales'
+import { pages, type PageKey } from '../config/site'
 import { scrollToSection } from '../composables/sections'
+
+const locales = ['zh-TW', 'en'] as const
+
+const pageComponents: Record<PageKey, () => Promise<unknown>> = {
+  services: () => import('../pages/Services.vue'),
+  about: () => import('../pages/About.vue'),
+  products: () => import('../pages/Products.vue'),
+}
+
+// Every page exists once per language: /zh-TW, /zh-TW/services, /en, /en/services, ...
+const localizedRoutes: RouteRecordRaw[] = locales.flatMap((locale) => [
+  {
+    path: `/${locale}`,
+    component: () => import('../pages/Home.vue'),
+    meta: { locale, page: 'home' },
+  },
+  ...pages.map((page) => ({
+    path: `/${locale}/${page}`,
+    component: pageComponents[page],
+    meta: { locale, page },
+  })),
+])
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -9,16 +32,7 @@ const router = createRouter({
       path: '/',
       redirect: '/zh-TW',
     },
-    {
-      path: '/zh-TW',
-      component: () => import('../pages/Home.vue'),
-      meta: { locale: 'zh-TW' },
-    },
-    {
-      path: '/en',
-      component: () => import('../pages/Home.vue'),
-      meta: { locale: 'en' },
-    },
+    ...localizedRoutes,
     // Unknown pages stay in the language the visitor was already reading.
     {
       path: '/en/:rest(.+)',
@@ -29,7 +43,12 @@ const router = createRouter({
       redirect: '/zh-TW',
     },
   ],
-  scrollBehavior(to, from) {
+  scrollBehavior(to, from, savedPosition) {
+    // Back and forward return to where the visitor was on that page.
+    if (savedPosition) {
+      return savedPosition
+    }
+
     if (to.hash) {
       // scrollIntoView honors each section's scroll-margin-top (the sticky
       // header offset); the router's own `el` option ignores it.
@@ -39,11 +58,7 @@ const router = createRouter({
     }
 
     // Switching language keeps the reader where they were on the page.
-    if (
-      from.meta.locale &&
-      to.meta.locale &&
-      from.meta.locale !== to.meta.locale
-    ) {
+    if (from.meta.page === to.meta.page && from.meta.locale !== to.meta.locale) {
       return false
     }
 
@@ -52,15 +67,20 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  const locale = to.meta.locale as string | undefined
+  const locale = to.meta.locale as Locale | undefined
+  const page = to.meta.page as 'home' | PageKey | undefined
 
-  if (locale) {
-    i18n.global.locale.value = locale as 'zh-TW' | 'en'
+  if (locale && page) {
+    i18n.global.locale.value = locale
     document.documentElement.lang = locale
-    document.title = i18n.global.t('meta.title')
+
+    // Read straight from the language file: the titles contain "|", which the
+    // message formatter would take as a separator between plural forms.
+    const { title, description } = messages[locale].meta[page]
+    document.title = title
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute('content', i18n.global.t('meta.description'))
+      ?.setAttribute('content', description)
   }
 })
 

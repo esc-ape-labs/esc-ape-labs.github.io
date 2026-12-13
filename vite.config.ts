@@ -7,6 +7,10 @@ import tailwindcss from '@tailwindcss/vite'
 const locales = ['zh-TW', 'en']
 const defaultLocale = 'zh-TW'
 
+// The pages of the site: '' is the home page, the others are served at /<language>/<page>.
+// Keep in step with `pages` in src/config/site.ts.
+const pages = ['', 'services', 'about']
+
 // Where the site is published. Link previews need full addresses; index.html repeats it.
 const siteUrl = 'https://esc-ape-labs.github.io'
 
@@ -28,11 +32,12 @@ function setMeta(html: string, key: string, content: string) {
 /**
  * GitHub Pages only serves static files, so the Vue Router history routes need
  * real files behind them. After the build this writes:
- * - `<locale>/index.html` for each language, with that language's lang, title,
- *   description and link-preview image, so direct visits, refreshes and link
- *   previews work;
- * - `index.html` and `404.html` in the default language, so the root address
- *   previews correctly and any other path still boots the app, which redirects it.
+ * - `<locale>/index.html` and `<locale>/<page>/index.html` for each language and
+ *   page, with that language's lang and that page's title, description, address
+ *   and link-preview image, so direct visits, refreshes and link previews work;
+ * - `index.html` and `404.html` as the default language's home page, so the root
+ *   address previews correctly and any other path still boots the app, which
+ *   redirects it.
  */
 function localizedPages(): Plugin {
   let root = ''
@@ -48,11 +53,11 @@ function localizedPages(): Plugin {
     closeBundle() {
       const template = readFileSync(resolve(outDir, 'index.html'), 'utf8')
 
-      const localize = (locale: string) => {
+      const localize = (locale: string, page: string) => {
         const messages = JSON.parse(
           readFileSync(resolve(root, `src/locales/${locale}.json`), 'utf8')
         )
-        const { title, description, shareImageAlt } = messages.meta
+        const { title, description } = messages.meta[page || 'home']
 
         let html = template
           .replace(/<html lang="[^"]*"/, `<html lang="${locale}"`)
@@ -62,20 +67,22 @@ function localizedPages(): Plugin {
         html = setMeta(html, 'og:title', title)
         html = setMeta(html, 'og:description', description)
         html = setMeta(html, 'og:locale', locale.replace('-', '_'))
-        html = setMeta(html, 'og:url', `${siteUrl}/${locale}/`)
+        html = setMeta(html, 'og:url', `${siteUrl}/${locale}/${page ? `${page}/` : ''}`)
         html = setMeta(html, 'og:image', `${siteUrl}/images/share-${locale}.png`)
-        html = setMeta(html, 'og:image:alt', shareImageAlt)
+        html = setMeta(html, 'og:image:alt', messages.meta.shareImageAlt)
 
         return html
       }
 
       for (const locale of locales) {
-        mkdirSync(resolve(outDir, locale), { recursive: true })
-        writeFileSync(resolve(outDir, locale, 'index.html'), localize(locale))
+        for (const page of pages) {
+          mkdirSync(resolve(outDir, locale, page), { recursive: true })
+          writeFileSync(resolve(outDir, locale, page, 'index.html'), localize(locale, page))
+        }
       }
 
-      // The root address and unknown paths end up on the default language.
-      const fallback = localize(defaultLocale)
+      // The root address and unknown paths end up on the default language's home page.
+      const fallback = localize(defaultLocale, '')
       writeFileSync(resolve(outDir, 'index.html'), fallback)
       writeFileSync(resolve(outDir, '404.html'), fallback)
     },

@@ -1,8 +1,22 @@
 {
   "brand": "EscApe Labs",
   "meta": {
-    "title": "EscApe Labs | Independent Software Engineering Studio",
-    "description": "EscApe Labs is an independent software engineering studio in Taiwan. We build backend systems and APIs, set up cloud deployment, and add monitoring for startups and small and mid-sized businesses.",
+    "home": {
+      "title": "EscApe Labs | Independent Software Engineering Studio",
+      "description": "EscApe Labs is an independent software engineering studio in Taiwan. We build backend systems and APIs, set up cloud deployment, and add monitoring for startups and small and mid-sized businesses."
+    },
+    "services": {
+      "title": "Services | EscApe Labs",
+      "description": "Backend and API development, cloud deployment and automation, and monitoring setup. Work with us by project, for consulting, or for ongoing maintenance."
+    },
+    "about": {
+      "title": "About | EscApe Labs",
+      "description": "EscApe Labs is a small, engineering-led software studio in Taiwan. The people you talk to are the people who design, build, and deliver the work."
+    },
+    "products": {
+      "title": "Products | EscApe Labs",
+      "description": "Alongside client work, EscApe Labs designs and builds its own products. The products below are still in development and have not been released."
+    },
     "shareImageAlt": "The EscApe Labs logo above silhouettes showing evolution from an ape to an engineer at a computer, with the headline: Build smarter. Deploy better. Operate reliably."
   },
   "a11y": {
@@ -12,8 +26,8 @@
   "navigation": {
     "label": "Main navigation",
     "footerLabel": "Footer navigation",
+    "home": "Home",
     "services": "Services",
-    "engagement": "How we work",
     "products": "Products",
     "about": "About",
     "contact": "Contact",
@@ -29,6 +43,22 @@
     },
     "description": "EscApe Labs is an independent software engineering studio. We help startups and small and mid-sized businesses build their backend, deploy it to the cloud, and keep it running reliably.",
     "cta": "Explore our services"
+  },
+  "home": {
+    "services": {
+      "title": "We build your software, get it live, and set up the monitoring around it",
+      "items": {
+        "build": "We turn your requirements into backend services and APIs, connected to the systems you already use.",
+        "deploy": "We set up your cloud environment and automate releases, so every update ships the same way.",
+        "operate": "We add monitoring and alerts, so you see how things are running and hear about problems early."
+      },
+      "link": "See services and how we work"
+    },
+    "about": {
+      "title": "About the studio",
+      "body": "We are a small, engineering-led studio. The people you talk to are the people who design, build, and deliver the work, so nothing gets lost in a handoff.",
+      "link": "More about the studio"
+    }
   },
   "footer": {
     "tagline": "Independent software engineering studio.",
@@ -53,7 +83,7 @@
       "cloud": {
         "title": "Cloud & DevOps",
         "description": "We set up your cloud environment and automate building and releasing your software, so every new version goes out through the same repeatable process.",
-        "tools": "AWS, Kubernetes, CI/CD (GitLab CI, Jenkins)"
+        "tools": "AWS, Kubernetes, CI/CD (GitLab\u00a0CI, Jenkins)"
       },
       "monitoring": {
         "title": "Monitoring & reliability",

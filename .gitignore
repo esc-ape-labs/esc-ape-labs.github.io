@@ -25,4 +25,6 @@ dist-ssr
 
 # Internal project brief and local tooling: not part of the published site
 introduction.md
+PRODUCT.md
+.impeccable/
 .claude/

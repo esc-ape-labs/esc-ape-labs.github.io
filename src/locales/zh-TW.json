@@ -1,8 +1,22 @@
 {
   "brand": "EscApe Labs",
   "meta": {
-    "title": "EscApe Labs | 軟體開發工作室",
-    "description": "EscApe Labs 是位於台灣的軟體開發工作室，為新創團隊與中小企業提供後端與 API 開發、雲端部署與自動化，以及系統監控服務。",
+    "home": {
+      "title": "EscApe Labs | 軟體開發工作室",
+      "description": "EscApe Labs 是位於台灣的軟體開發工作室，為新創團隊與中小企業提供後端與 API 開發、雲端部署與自動化，以及系統監控服務。"
+    },
+    "services": {
+      "title": "服務項目 | EscApe Labs",
+      "description": "EscApe Labs 提供後端與 API 開發、雲端部署與自動化、系統監控與告警。合作方式包含專案制開發、技術顧問，以及上線後的持續維護。"
+    },
+    "about": {
+      "title": "關於我們 | EscApe Labs",
+      "description": "EscApe Labs 是位於台灣、由工程師主導的軟體開發工作室，規模精簡。與您討論需求的人，就是負責設計、開發與交付的人。"
+    },
+    "products": {
+      "title": "自有產品 | EscApe Labs",
+      "description": "除了接案服務，EscApe Labs 也持續開發自有產品。以下產品目前仍在開發階段，尚未正式推出。"
+    },
     "shareImageAlt": "EscApe Labs 標誌與從猿演化到工程師的剪影，下方是標語：開發更聰明，部署更穩健，維運更可靠。"
   },
   "a11y": {
@@ -12,8 +26,8 @@
   "navigation": {
     "label": "主要導覽",
     "footerLabel": "頁尾導覽",
+    "home": "首頁",
     "services": "服務項目",
-    "engagement": "合作方式",
     "products": "自有產品",
     "about": "關於我們",
     "contact": "聯絡我們",
@@ -29,6 +43,22 @@
     },
     "description": "EscApe Labs 是位於台灣的軟體開發工作室，協助新創團隊與中小企業開發後端系統、部署到雲端，並讓系統長期穩定運作。",
     "cta": "了解服務項目"
+  },
+  "home": {
+    "services": {
+      "title": "從開發、部署到監控，三個階段都能交給我們",
+      "items": {
+        "build": "把您的需求做成後端服務與 API，並與現有系統串接起來。",
+        "deploy": "架設雲端環境並將發布自動化，讓每次改版都照同樣的步驟上線。",
+        "operate": "為系統建立監控與告警，讓您隨時掌握狀況，一有問題就收到通知。"
+      },
+      "link": "查看服務細節與合作方式"
+    },
+    "about": {
+      "title": "關於工作室",
+      "body": "我們是由工程師主導的工作室，規模精簡：與您討論需求的人，就是負責設計、開發與交付的人，不必經過層層轉述。",
+      "link": "進一步認識我們"
+    }
   },
   "footer": {
     "tagline": "軟體開發工作室",
@@ -53,7 +83,7 @@
       "cloud": {
         "title": "雲端部署與自動化",
         "description": "架設雲端環境，並將軟體的打包與發布流程自動化，讓每次推出新版本都依循同一套可重複的流程。",
-        "tools": "AWS、Kubernetes、CI/CD（GitLab CI、Jenkins）"
+        "tools": "AWS、Kubernetes、CI/CD（GitLab\u00a0CI、Jenkins）"
       },
       "monitoring": {
         "title": "系統監控與告警",
