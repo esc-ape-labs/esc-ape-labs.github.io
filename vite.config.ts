@@ -4,8 +4,13 @@ import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 
-const locales = ['zh-TW', 'en']
+// The published languages. Keep in step with `locales` in src/config/site.ts:
+// Japanese ('ja') is listed here only while `showJapanese` is on there.
+const locales = ['zh-TW', 'en', 'ja']
 const defaultLocale = 'zh-TW'
+
+// How link previews name each language.
+const ogLocales: Record<string, string> = { 'zh-TW': 'zh_TW', en: 'en', ja: 'ja_JP' }
 
 // The pages of the site: '' is the home page, the others are served at /<language>/<page>.
 // Keep in step with `pages` in src/config/site.ts.
@@ -66,7 +71,7 @@ function localizedPages(): Plugin {
         html = setMeta(html, 'description', description)
         html = setMeta(html, 'og:title', title)
         html = setMeta(html, 'og:description', description)
-        html = setMeta(html, 'og:locale', locale.replace('-', '_'))
+        html = setMeta(html, 'og:locale', ogLocales[locale] ?? locale)
         html = setMeta(html, 'og:url', `${siteUrl}/${locale}/${page ? `${page}/` : ''}`)
         html = setMeta(html, 'og:image', `${siteUrl}/images/share-${locale}.png`)
         html = setMeta(html, 'og:image:alt', messages.meta.shareImageAlt)

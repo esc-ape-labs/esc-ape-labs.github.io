@@ -116,6 +116,20 @@
 
 /* Negative tracking suits Latin display type but crowds Chinese headings.
    Unlayered on purpose so it wins over the tracking utilities. */
-:lang(zh-TW) :is(h1, h2, h3) {
+:lang(zh-TW) :is(h1, h2, h3),
+:lang(ja) :is(h1, h2, h3) {
   letter-spacing: 0;
+}
+
+/* Japanese pages put Japanese system fonts ahead of the Chinese ones. Both languages share
+   many characters, and the Chinese fonts would draw them in their Taiwanese shapes. */
+html:lang(ja) {
+  font-family: "Archivo", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+}
+
+/* Japanese has no spaces between words. Where the browser can (Chromium today), headings and
+   large text break between phrases, not inside a word; elsewhere they break as usual. */
+:lang(ja) :is(h1, h2, h3),
+.auto-phrase {
+  word-break: auto-phrase;
 }

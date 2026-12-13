@@ -5,7 +5,7 @@
   The text comes from src/locales, so render both images again when the headline,
   the tagline or the three core service titles change.
 
-  Run from the repository root, once per language (zh-TW, en):
+  Run from the repository root, once per language (zh-TW, en, ja):
 
     chrome --headless=new --hide-scrollbars --allow-file-access-from-files \
       --virtual-time-budget=5000 --window-size=1200,630 \
@@ -97,16 +97,23 @@
         white-space: nowrap;
       }
 
-      :lang(zh-TW) h1 {
+      :lang(zh-TW) h1,
+      :lang(ja) h1 {
         font-size: 56px;
         letter-spacing: 0;
+      }
+
+      /* Japanese fonts first, so shared characters are drawn in their Japanese shapes. */
+      :lang(ja) body {
+        font-family: "Archivo", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
       }
 
       h1 span + span {
         margin-left: 0.22em;
       }
 
-      :lang(zh-TW) h1 span + span {
+      :lang(zh-TW) h1 span + span,
+      :lang(ja) h1 span + span {
         margin-left: 0;
       }
 
@@ -144,7 +151,8 @@
     </div>
 
     <script>
-      const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh-TW'
+      const requested = new URLSearchParams(location.search).get('lang')
+      const lang = ['en', 'ja'].includes(requested) ? requested : 'zh-TW'
       document.documentElement.lang = lang
 
       fetch(`../src/locales/${lang}.json`)

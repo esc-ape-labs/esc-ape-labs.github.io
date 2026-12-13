@@ -2,9 +2,9 @@
 
 Source for the EscApe Labs studio website, built to be served by GitHub Pages at
 <https://esc-ape-labs.github.io>. The site has a home page, a Services page and
-an About page, each in two languages: Traditional Chinese (`/zh-TW`, the default)
-and English (`/en`). Pages are served at `/<language>/<page>`, for example
-`/en/services`.
+an About page, each in three languages: Traditional Chinese (`/zh-TW`, the
+default), English (`/en`) and Japanese (`/ja`). Pages are served at
+`/<language>/<page>`, for example `/en/services`.
 
 Built with Vue 3, Vite, TypeScript, Vue Router, Vue I18n and Tailwind CSS v4.
 
@@ -56,11 +56,29 @@ plugin in `vite.config.ts`.
    pick it up from `pages`.
 3. Add the same key to `pages` in `vite.config.ts`, so the build writes its
    static files.
-4. In both language files, add `navigation.<key>` and `meta.<key>` (title and
+4. In every language file, add `navigation.<key>` and `meta.<key>` (title and
    description).
 
 The Products page is already prepared this way: set `showProducts` to `true` in
 `src/config/site.ts` and add `'products'` to `pages` in `vite.config.ts`.
+
+## Languages
+
+The languages are listed in `locales` in `src/config/site.ts`; the routes and the
+header's language control are built from that list. With two languages the
+control switches between them; with three or more it becomes a short list
+(`src/components/layout/LanguageMenu.vue`).
+
+Japanese can be taken out of the site with one switch, without deleting it. When
+it is off, its pages do not exist, its text is not in the build, and the
+language control goes back to a two-way switch. To turn it off (or on again):
+
+1. Set `showJapanese` in `src/config/site.ts`.
+2. Remove `'ja'` from (or add it to) `locales` in `vite.config.ts`, so the build
+   writes the matching static pages.
+
+Japanese pages put Japanese system fonts ahead of the Chinese ones (see
+`src/style.css`), so shared characters are drawn in their Japanese shapes.
 
 ## Publishing
 
@@ -70,5 +88,5 @@ tab. In the repository settings, Pages > Source has to be set to "GitHub
 Actions".
 
 The link-preview images are not built automatically. Render them again with
-`tools/share-image.html` when the headline, tagline or core service titles
-change.
+`tools/share-image.html`, once per language, when the headline, tagline or core
+service titles change.

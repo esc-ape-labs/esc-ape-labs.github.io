@@ -17,8 +17,8 @@ const headline = ['first', 'second']
 // The three steps of the services preview.
 const steps = ['build', 'deploy', 'operate']
 
-// The motto's three phrases, each kept unbroken: split after a Chinese comma or an English full stop.
-const mottoParts = computed(() => (t('home.about.motto').match(/[^，.]+[，.]?/g) ?? []).map((part) => part.trim()))
+// The motto's three phrases, each kept unbroken: split after a comma or a full stop, in any of the site's languages.
+const mottoParts = computed(() => (t('home.about.motto').match(/[^，。.]+[，。.]?/g) ?? []).map((part) => part.trim()))
 
 // The first scroll down from the first screen lands on the services preview, lined up under the header.
 const servicesPreview = ref<HTMLElement | null>(null)

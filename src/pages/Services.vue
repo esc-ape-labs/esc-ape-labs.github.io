@@ -12,6 +12,9 @@ const coreServices = [
   { key: 'monitoring', verb: 'operate' },
 ]
 
+// The security update service, in the order the work is done.
+const securitySteps = ['inventory', 'match', 'update']
+
 const engagements = ['project', 'consulting', 'maintenance']
 </script>
 
@@ -78,6 +81,60 @@ const engagements = ['project', 'consulting', 'maintenance']
             <dd class="mt-1">{{ t('services.items.frontend.tools') }}</dd>
           </dl>
         </article>
+      </div>
+    </section>
+
+    <!-- Security updates: a service of its own, which can also be part of ongoing maintenance (described next). -->
+    <section id="security" class="scroll-mt-20 px-4 sm:px-6">
+      <div class="mx-auto max-w-6xl">
+        <div class="section-rule" aria-hidden="true" />
+
+        <div class="py-20 md:py-28">
+          <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">
+            {{ t('services.security.label') }}
+          </h2>
+
+          <div class="mt-8 grid gap-8 md:mt-10 lg:grid-cols-2 lg:gap-16">
+            <!-- The argument in one line, set large beside the explanation. -->
+            <p class="text-balance text-2xl leading-[1.4] md:text-3xl md:leading-[1.35]">
+              <HeadingText :text="t('services.security.title')" />
+            </p>
+
+            <div class="max-w-2xl space-y-5 leading-relaxed">
+              <p class="text-muted">
+                {{ t('services.security.why') }}
+              </p>
+
+              <p>
+                {{ t('services.security.offer') }}
+              </p>
+            </div>
+          </div>
+
+          <ol class="mt-12 grid gap-x-8 md:mt-16 md:grid-cols-3">
+            <li
+              v-for="(step, index) in securitySteps"
+              :key="step"
+              class="border-t border-line py-6 md:pb-0 md:pt-7"
+            >
+              <h3 class="flex items-baseline gap-3 text-lg font-semibold leading-snug">
+                <span class="text-sm font-normal tabular-nums text-muted" aria-hidden="true">{{ index + 1 }}</span>
+                {{ t(`services.security.steps.${step}.title`) }}
+              </h3>
+
+              <p class="mt-3 max-w-sm text-[0.9375rem] leading-relaxed text-muted">
+                {{ t(`services.security.steps.${step}.description`) }}
+              </p>
+            </li>
+          </ol>
+
+          <!-- What the service does not cover. Part of the offer, so it is set as ordinary text, not as fine print. -->
+          <div class="mt-8 border-t border-line pt-6 md:mt-12">
+            <p class="max-w-3xl text-[0.9375rem] leading-relaxed">
+              {{ t('services.security.scope') }}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 

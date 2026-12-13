@@ -7,7 +7,7 @@
     },
     "services": {
       "title": "Services | EscApe Labs",
-      "description": "Backend and API development, cloud deployment and automation, and monitoring setup. Work with us by project, for consulting, or for ongoing maintenance."
+      "description": "Backend and API development, cloud deployment, monitoring setup, and regular security updates. Work with us by project, for consulting, or for maintenance."
     },
     "about": {
       "title": "About | EscApe Labs",
@@ -33,7 +33,8 @@
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "switchLanguage": "Switch to Traditional Chinese"
+    "switchLanguage": "Switch to Traditional Chinese",
+    "language": "Language"
   },
   "hero": {
     "title": {
@@ -69,6 +70,27 @@
     "description": "You can engage us for one service or for all three. The technologies listed are the ones we use most often; what we use on your project depends on your needs and the systems you already have.",
     "extensionLabel": "Additional service",
     "toolsLabel": "Commonly used",
+    "security": {
+      "label": "Security updates",
+      "title": "Known vulnerabilities should not stay in your system",
+      "why": "After launch, vulnerabilities keep being found in the operating system, frameworks, and packages your software depends on, and each one is published under a CVE number. Automated tools, now aided by AI, are making it faster to scan for and exploit these known flaws. Many security incidents begin not with a new kind of attack but with a published vulnerability that was left unpatched.",
+      "offer": "We provide regular security updates: on an agreed schedule, we check your system and patch known CVEs, so that updating is routine work and not a repair after something has gone wrong. We also take on existing systems that we did not build. You can engage us for this alone or as part of ongoing maintenance.",
+      "steps": {
+        "inventory": {
+          "title": "Inventory",
+          "description": "We list the operating system, frameworks, and packages your system uses, and the version of each."
+        },
+        "match": {
+          "title": "Match",
+          "description": "We compare them against published CVEs, find what is affected, and order the work by severity."
+        },
+        "update": {
+          "title": "Update",
+          "description": "We upgrade or patch, test before release, and leave a record of what changed."
+        }
+      },
+      "scope": "This service covers published vulnerabilities, on a schedule agreed as part of the engagement. It is not 24-hour incident response, and it is not a penetration test or a security audit."
+    },
     "verbs": {
       "build": "Build",
       "deploy": "Deploy",
