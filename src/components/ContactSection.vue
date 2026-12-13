@@ -96,7 +96,8 @@ onBeforeUnmount(() => {
               class="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 py-3"
             >
               <dt class="text-muted">{{ t(`contact.facts.${fact}.label`) }}</dt>
-              <dd>{{ t(`contact.facts.${fact}.value`) }}</dd>
+              <!-- auto-phrase: in Japanese a value that wraps breaks between phrases, not inside a word. -->
+              <dd class="auto-phrase">{{ t(`contact.facts.${fact}.value`) }}</dd>
             </div>
           </dl>
         </div>

@@ -3,19 +3,21 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Menu, X } from '@lucide/vue'
-import { pages } from '../../config/site'
+import LanguageMenu from './LanguageMenu.vue'
+import { defaultLocale, locales, localeNames, pages, type LocaleKey } from '../../config/site'
 import { scrollToSection, scrollToTop } from '../../composables/sections'
 
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
 
-const currentLocale = computed(() =>
-  route.path.startsWith('/en') ? 'en' : 'zh-TW'
+const currentLocale = computed(
+  () => (route.meta.locale as LocaleKey | undefined) ?? defaultLocale
 )
 
-const nextLocale = computed(() =>
-  currentLocale.value === 'en' ? 'zh-TW' : 'en'
+// With two languages the control is a switch between them; with more it is a list (LanguageMenu).
+const nextLocale = computed(
+  () => locales.find((locale) => locale !== currentLocale.value) ?? defaultLocale
 )
 
 const currentPage = computed(() => route.meta.page as string | undefined)
@@ -35,10 +37,7 @@ watch(
 )
 
 function switchLocale() {
-  const target = route.fullPath.replace(
-    /^\/(zh-TW|en)(?=\/|$|#|\?)/,
-    `/${nextLocale.value}`
-  )
+  const target = route.fullPath.replace(/^\/[^/?#]+/, `/${nextLocale.value}`)
 
   router.push(target)
 }
@@ -128,15 +127,29 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="flex items-center gap-1 md:gap-3">
+        <LanguageMenu
+          v-if="locales.length > 2"
+          :current="currentLocale"
+        />
+
         <button
+          v-else
           type="button"
           class="inline-flex h-11 min-w-11 items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-sm"
           :aria-label="t('navigation.switchLanguage')"
           @click="switchLocale"
         >
-          <span :class="currentLocale === 'zh-TW' ? 'font-semibold text-ink' : 'text-muted'">繁中</span>
-          <span class="text-muted" aria-hidden="true">/</span>
-          <span :class="currentLocale === 'en' ? 'font-semibold text-ink' : 'text-muted'">EN</span>
+          <template
+            v-for="(locale, index) in locales"
+            :key="locale"
+          >
+            <span
+              v-if="index > 0"
+              class="text-muted"
+              aria-hidden="true"
+            >/</span>
+            <span :class="currentLocale === locale ? 'font-semibold text-ink' : 'text-muted'">{{ localeNames[locale].short }}</span>
+          </template>
         </button>
 
         <RouterLink

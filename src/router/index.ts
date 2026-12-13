@@ -1,9 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import i18n, { messages, type Locale } from '../locales'
-import { pages, type PageKey } from '../config/site'
+import { defaultLocale, locales, pages, type PageKey } from '../config/site'
 import { scrollToSection } from '../composables/sections'
-
-const locales = ['zh-TW', 'en'] as const
 
 const pageComponents: Record<PageKey, () => Promise<unknown>> = {
   services: () => import('../pages/Services.vue'),
@@ -30,17 +28,19 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: '/zh-TW',
+      redirect: `/${defaultLocale}`,
     },
     ...localizedRoutes,
     // Unknown pages stay in the language the visitor was already reading.
-    {
-      path: '/en/:rest(.+)',
-      redirect: '/en',
-    },
+    ...locales
+      .filter((locale) => locale !== defaultLocale)
+      .map((locale) => ({
+        path: `/${locale}/:rest(.+)`,
+        redirect: `/${locale}`,
+      })),
     {
       path: '/:pathMatch(.*)*',
-      redirect: '/zh-TW',
+      redirect: `/${defaultLocale}`,
     },
   ],
   scrollBehavior(to, from, savedPosition) {
