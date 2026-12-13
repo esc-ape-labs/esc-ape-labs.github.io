@@ -2,7 +2,8 @@
   "brand": "EscApe Labs",
   "meta": {
     "title": "EscApe Labs | Independent Software Engineering Studio",
-    "description": "EscApe Labs is an independent software engineering studio in Taiwan. We build backend systems and APIs, set up cloud deployment, and add monitoring for startups and small and mid-sized businesses."
+    "description": "EscApe Labs is an independent software engineering studio in Taiwan. We build backend systems and APIs, set up cloud deployment, and add monitoring for startups and small and mid-sized businesses.",
+    "shareImageAlt": "The EscApe Labs logo above silhouettes showing evolution from an ape to an engineer at a computer, with the headline: Build smarter. Deploy better. Operate reliably."
   },
   "a11y": {
     "skip": "Skip to main content",
