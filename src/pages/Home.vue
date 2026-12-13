@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowRight } from '@lucide/vue'
 import ContactSection from '../components/ContactSection.vue'
@@ -11,8 +11,14 @@ import { useHeroSnap } from '../composables/heroSnap'
 const { t, locale } = useI18n()
 const mailto = useMailto()
 
-// The three parts of the headline, which are also the three steps of the services preview.
+// The headline's two parts. Each is kept on one line; a narrow screen puts them on two.
+const headline = ['first', 'second']
+
+// The three steps of the services preview.
 const steps = ['build', 'deploy', 'operate']
+
+// The motto's three phrases, each kept unbroken: split after a Chinese comma or an English full stop.
+const mottoParts = computed(() => (t('home.about.motto').match(/[^，.]+[，.]?/g) ?? []).map((part) => part.trim()))
 
 // The first scroll down from the first screen lands on the services preview, lined up under the header.
 const servicesPreview = ref<HTMLElement | null>(null)
@@ -57,14 +63,14 @@ useHeroSnap(servicesPreview)
         <div class="mx-auto max-w-6xl">
           <h1 class="text-3xl font-semibold leading-[1.15] tracking-tight min-[360px]:text-4xl sm:text-5xl lg:text-[3.5rem]">
             <span
-              v-for="part in steps"
+              v-for="part in headline"
               :key="part"
               class="inline-block"
               :class="locale === 'en' ? 'mr-[0.22em]' : ''"
             >{{ t(`hero.title.${part}`) }}</span>
           </h1>
 
-          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          <p class="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
             {{ t('hero.description') }}
           </p>
 
@@ -129,15 +135,23 @@ useHeroSnap(servicesPreview)
         <div class="section-rule" aria-hidden="true" />
 
         <div class="grid gap-6 py-20 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8">
-          <!-- The statement is the main text of this block, so its heading is set smaller than it. -->
-          <h2 class="text-xl font-semibold tracking-tight md:text-2xl lg:pt-1.5">
+          <!-- The motto is the main text of this block, so the section's heading is set smaller than it. -->
+          <h2 class="text-xl font-semibold tracking-tight md:text-2xl lg:pt-1">
             {{ t('home.about.title') }}
           </h2>
 
           <div>
-            <!-- Display-size text: set like a heading, with balanced lines that never break inside a Chinese word. -->
-            <p class="max-w-3xl text-balance text-2xl leading-[1.45] md:text-3xl md:leading-[1.4]">
-              <HeadingText :text="t('home.about.body')" />
+            <h3 class="text-2xl font-semibold leading-[1.35] tracking-tight md:text-3xl md:leading-[1.3]">
+              <span
+                v-for="part in mottoParts"
+                :key="part"
+                class="inline-block"
+                :class="locale === 'en' ? 'mr-[0.22em]' : ''"
+              >{{ part }}</span>
+            </h3>
+
+            <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+              {{ t('home.about.body') }}
             </p>
 
             <RouterLink

@@ -154,7 +154,7 @@
           document.getElementById('tagline').textContent = messages.footer.tagline.replace(/[.。]$/, '')
 
           const title = document.getElementById('title')
-          for (const part of ['build', 'deploy', 'operate']) {
+          for (const part of ['first', 'second']) {
             const span = document.createElement('span')
             span.textContent = messages.hero.title[part]
             title.append(span)

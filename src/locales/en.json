@@ -17,7 +17,7 @@
       "title": "Products | EscApe Labs",
       "description": "Alongside client work, EscApe Labs designs and builds its own products. The products below are still in development and have not been released."
     },
-    "shareImageAlt": "The EscApe Labs logo above silhouettes showing evolution from an ape to an engineer at a computer, with the headline: Build smarter. Deploy better. Operate reliably."
+    "shareImageAlt": "The EscApe Labs logo above silhouettes showing evolution from an ape to an engineer at a computer, with the headline: You bring the idea. We handle the software."
   },
   "a11y": {
     "skip": "Skip to main content",
@@ -37,11 +37,10 @@
   },
   "hero": {
     "title": {
-      "build": "Build smarter.",
-      "deploy": "Deploy better.",
-      "operate": "Operate reliably."
+      "first": "You bring the idea.",
+      "second": "We handle the software."
     },
-    "description": "EscApe Labs is an independent software engineering studio. We help startups and small and mid-sized businesses build their backend, deploy it to the cloud, and keep it running reliably.",
+    "description": "You do not need to study the technology or hire your own engineers. We build it, get it live, and maintain it afterwards.",
     "cta": "Explore our services"
   },
   "home": {
@@ -56,7 +55,8 @@
     },
     "about": {
       "title": "About the studio",
-      "body": "We are a small, engineering-led studio. The people you talk to are the people who design, build, and deliver the work, so nothing gets lost in a handoff.",
+      "motto": "Build smarter. Deploy better. Operate reliably.",
+      "body": "EscApe Labs is a small, engineering-led software studio in Taiwan. The people you talk to are the people who design, build, and deliver the work, so nothing gets lost in a handoff.",
       "link": "More about the studio"
     }
   },
