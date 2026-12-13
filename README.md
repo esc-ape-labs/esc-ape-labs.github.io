@@ -1,8 +1,10 @@
 # EscApe Labs website
 
 Source for the EscApe Labs studio website, built to be served by GitHub Pages at
-<https://esc-ape-labs.github.io>. The site is a single page in two languages:
-Traditional Chinese (`/zh-TW`, the default) and English (`/en`).
+<https://esc-ape-labs.github.io>. The site has a home page, a Services page and
+an About page, each in two languages: Traditional Chinese (`/zh-TW`, the default)
+and English (`/en`). Pages are served at `/<language>/<page>`, for example
+`/en/services`.
 
 Built with Vue 3, Vite, TypeScript, Vue Router, Vue I18n and Tailwind CSS v4.
 
@@ -23,9 +25,13 @@ changes so hot reload still works. `vite.config.ts` turns this on by itself.
 | Path | What it holds |
 | --- | --- |
 | `src/locales/` | All visible text, one JSON file per language. Keep the two files' keys in sync. |
-| `src/config/site.ts` | Contact email, the order of page sections, and the switch that hides the Products section. |
-| `src/pages/Home.vue` | The page itself, section by section. |
+| `src/config/site.ts` | Contact email, the list of pages, and the switch that hides the Products page. |
+| `src/pages/` | One file per page: `Home.vue`, `Services.vue`, `About.vue`, and `Products.vue` (not published yet). |
+| `src/components/ContactSection.vue` | The contact block that closes every page. |
+| `src/components/HeadingText.vue` | Wraps a heading's text so a Chinese heading only breaks between words, never inside one. Use it for headings and other large text. |
 | `src/components/layout/` | Header and footer. |
+| `src/composables/heroSnap.ts` | The home page's first-screen scroll: the first scroll down lands on the next section, lined up under the header. |
+| `src/router/index.ts` | Routes for every page in every language, redirects, and the browser title of each page. |
 | `src/style.css` | Colours, typeface and other design tokens. |
 | `public/` | Images, fonts and icons, served as they are. |
 | `tools/share-image.html` | Source of the link-preview images (`public/images/share-*.png`). How to render them is at the top of the file. |
@@ -34,12 +40,27 @@ changes so hot reload still works. `vite.config.ts` turns this on by itself.
 
 ## Build output
 
-GitHub Pages only serves static files, so the build writes a real page for each
-language (`dist/zh-TW/index.html`, `dist/en/index.html`), each with its own
-title, description and link-preview image. `dist/index.html` and `dist/404.html`
-are copies of the Traditional Chinese page, so the root address previews
-correctly and any other address still loads the site. This is done by the
-`localized-pages` plugin in `vite.config.ts`.
+GitHub Pages only serves static files, so the build writes a real file for each
+page in each language (`dist/zh-TW/index.html`, `dist/zh-TW/services/index.html`,
+`dist/en/about/index.html`, and so on), each with its own title, description,
+address and link-preview image. `dist/index.html` and `dist/404.html` are copies
+of the Traditional Chinese home page, so the root address previews correctly and
+any other address still loads the site. This is done by the `localized-pages`
+plugin in `vite.config.ts`.
+
+## Adding a page
+
+1. Add the page component in `src/pages/` and end it with `<ContactSection />`.
+2. Add its key to `PageKey` and `pages` in `src/config/site.ts`, and its
+   component to `pageComponents` in `src/router/index.ts`. The header and footer
+   pick it up from `pages`.
+3. Add the same key to `pages` in `vite.config.ts`, so the build writes its
+   static files.
+4. In both language files, add `navigation.<key>` and `meta.<key>` (title and
+   description).
+
+The Products page is already prepared this way: set `showProducts` to `true` in
+`src/config/site.ts` and add `'products'` to `pages` in `vite.config.ts`.
 
 ## Publishing
 

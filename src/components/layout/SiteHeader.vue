@@ -3,12 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Menu, X } from '@lucide/vue'
-import { sections } from '../../config/site'
-import {
-  activeSection,
-  scrollToSection,
-  scrollToTop,
-} from '../../composables/sections'
+import { pages } from '../../config/site'
+import { scrollToSection, scrollToTop } from '../../composables/sections'
 
 const route = useRoute()
 const router = useRouter()
@@ -22,8 +18,10 @@ const nextLocale = computed(() =>
   currentLocale.value === 'en' ? 'zh-TW' : 'en'
 )
 
-// Contact is shown as a button of its own, not as a navigation item.
-const navigation = sections.filter((section) => section !== 'contact')
+const currentPage = computed(() => route.meta.page as string | undefined)
+
+// Every page ends with the contact block, so the contact button stays on the current page.
+const contactLink = computed(() => ({ path: route.path, hash: '#contact' }))
 
 const header = ref<HTMLElement | null>(null)
 const menuButton = ref<HTMLButtonElement | null>(null)
@@ -45,21 +43,20 @@ function switchLocale() {
   router.push(target)
 }
 
-// The router ignores a link to the hash that is already in the URL, so a
+// The router ignores a link to the address the visitor is already at, so a
 // visitor who scrolled away and clicks the same link again is scrolled here.
-function goTo(section: string) {
+function goToContact() {
   menuOpen.value = false
 
-  if (route.hash === `#${section}`) {
-    scrollToSection(section)
+  if (route.hash === '#contact') {
+    scrollToSection('contact')
   }
 }
 
-// Likewise, the logo links to the page the visitor is already on.
-function goHome() {
+function goToPage(page: string) {
   menuOpen.value = false
 
-  if (!route.hash) {
+  if (currentPage.value === page && !route.hash) {
     scrollToTop()
   }
 }
@@ -98,7 +95,7 @@ onBeforeUnmount(() => {
       <RouterLink
         :to="`/${currentLocale}`"
         class="flex shrink-0 items-center rounded-sm"
-        @click="goHome"
+        @click="goToPage('home')"
       >
         <img
           src="/images/logo-text.svg"
@@ -114,19 +111,19 @@ onBeforeUnmount(() => {
         :aria-label="t('navigation.label')"
       >
         <RouterLink
-          v-for="section in navigation"
-          :key="section"
-          :to="`/${currentLocale}#${section}`"
+          v-for="page in pages"
+          :key="page"
+          :to="`/${currentLocale}/${page}`"
           class="rounded-sm py-2 text-sm underline-offset-8 transition-colors"
           :class="
-            activeSection === section
+            currentPage === page
               ? 'text-ink underline decoration-accent-bright decoration-2'
               : 'text-muted hover:text-ink'
           "
-          :aria-current="activeSection === section ? 'location' : 'false'"
-          @click="goTo(section)"
+          :aria-current="currentPage === page ? 'page' : undefined"
+          @click="goToPage(page)"
         >
-          {{ t(`navigation.${section}`) }}
+          {{ t(`navigation.${page}`) }}
         </RouterLink>
       </nav>
 
@@ -143,9 +140,9 @@ onBeforeUnmount(() => {
         </button>
 
         <RouterLink
-          :to="`/${currentLocale}#contact`"
+          :to="contactLink"
           class="hidden h-11 items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-accent-bright transition-colors hover:text-ink min-[360px]:inline-flex md:h-10 md:bg-accent md:px-4 md:text-on-accent md:hover:bg-accent-hover md:hover:text-on-accent"
-          @click="goTo('contact')"
+          @click="goToContact"
         >
           {{ t('navigation.contact') }}
         </RouterLink>
@@ -172,21 +169,28 @@ onBeforeUnmount(() => {
       class="border-t border-line px-4 pb-6 pt-2 sm:px-6 md:hidden"
       :aria-label="t('navigation.label')"
     >
+      <!-- The logo is the way home on wide screens; the menu names it for phones. -->
       <RouterLink
-        v-for="section in navigation"
-        :key="section"
-        :to="`/${currentLocale}#${section}`"
-        class="flex min-h-12 items-center border-b border-line text-ink"
-        :aria-current="activeSection === section ? 'location' : 'false'"
-        @click="goTo(section)"
+        v-for="page in ['home', ...pages]"
+        :key="page"
+        :to="page === 'home' ? `/${currentLocale}` : `/${currentLocale}/${page}`"
+        class="flex min-h-12 items-center justify-between border-b border-line"
+        :class="currentPage === page ? 'font-semibold text-ink' : 'text-muted'"
+        :aria-current="currentPage === page ? 'page' : undefined"
+        @click="goToPage(page)"
       >
-        {{ t(`navigation.${section}`) }}
+        {{ t(`navigation.${page}`) }}
+        <span
+          v-if="currentPage === page"
+          class="size-2 rounded-full bg-accent-bright"
+          aria-hidden="true"
+        />
       </RouterLink>
 
       <RouterLink
-        :to="`/${currentLocale}#contact`"
+        :to="contactLink"
         class="mt-6 flex min-h-12 items-center justify-center rounded-md bg-accent px-4 font-semibold text-on-accent"
-        @click="goTo('contact')"
+        @click="goToContact"
       >
         {{ t('navigation.contact') }}
       </RouterLink>

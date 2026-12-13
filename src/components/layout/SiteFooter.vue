@@ -1,17 +1,29 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { contactEmail, sections as navigation } from '../../config/site'
-import { scrollToSection } from '../../composables/sections'
+import { contactEmail, pages } from '../../config/site'
+import { scrollToSection, scrollToTop } from '../../composables/sections'
 
 const route = useRoute()
 const { t, locale } = useI18n()
 const year = new Date().getFullYear()
 
-// The router ignores a link to the hash that is already in the URL.
-function goTo(section: string) {
-  if (route.hash === `#${section}`) {
-    scrollToSection(section)
+const links = computed(() => [
+  { key: 'home', to: `/${locale.value}` },
+  ...pages.map((page) => ({ key: page as string, to: `/${locale.value}/${page}` })),
+])
+
+// The router ignores a link to the address the visitor is already at.
+function goToPage(page: string) {
+  if (route.meta.page === page && !route.hash) {
+    scrollToTop()
+  }
+}
+
+function goToContact() {
+  if (route.hash === '#contact') {
+    scrollToSection('contact')
   }
 }
 </script>
@@ -52,13 +64,21 @@ function goTo(section: string) {
         :aria-label="t('navigation.footerLabel')"
       >
         <RouterLink
-          v-for="section in navigation"
-          :key="section"
-          :to="`/${locale}#${section}`"
+          v-for="link in links"
+          :key="link.key"
+          :to="link.to"
           class="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-ink"
-          @click="goTo(section)"
+          @click="goToPage(link.key)"
         >
-          {{ t(`navigation.${section}`) }}
+          {{ t(`navigation.${link.key}`) }}
+        </RouterLink>
+
+        <RouterLink
+          :to="{ path: route.path, hash: '#contact' }"
+          class="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-ink"
+          @click="goToContact"
+        >
+          {{ t('navigation.contact') }}
         </RouterLink>
       </nav>
 
