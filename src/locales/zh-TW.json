@@ -1,8 +1,145 @@
 {
-    "brand": "EscApe Labs",
-    "hero": {
-      "title": "Build smarter. Deploy better. Operate reliably.",
-      "description": "從軟體開發、部署到系統維運，提供實用且可靠的工程解決方案。",
-      "cta": "探索我們的服務"
+  "brand": "EscApe Labs",
+  "meta": {
+    "title": "EscApe Labs | 軟體開發工作室",
+    "description": "EscApe Labs 是位於台灣的軟體開發工作室，為新創團隊與中小企業提供後端與 API 開發、雲端部署與自動化，以及系統監控服務。"
+  },
+  "a11y": {
+    "skip": "跳至主要內容",
+    "bannerAlt": "從猿演化到坐在電腦前工作的人的剪影，旁邊是標語：Think Beyond. Break Through."
+  },
+  "navigation": {
+    "label": "主要導覽",
+    "footerLabel": "頁尾導覽",
+    "services": "服務項目",
+    "engagement": "合作方式",
+    "products": "自有產品",
+    "about": "關於我們",
+    "contact": "聯絡我們",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單",
+    "switchLanguage": "切換至英文"
+  },
+  "hero": {
+    "title": {
+      "build": "開發更聰明，",
+      "deploy": "部署更穩健，",
+      "operate": "維運更可靠。"
+    },
+    "description": "EscApe Labs 是位於台灣的軟體開發工作室，協助新創團隊與中小企業開發後端系統、部署到雲端，並讓系統長期穩定運作。",
+    "cta": "了解服務項目"
+  },
+  "footer": {
+    "tagline": "軟體開發工作室",
+    "copyright": "版權所有。"
+  },
+  "services": {
+    "title": "從開發、上線到穩定運作的工程服務",
+    "description": "三項服務可以單獨委託，也可以一併交給我們。各項列出的是我們常用的技術，實際選用會依您的專案與現有系統而定。",
+    "extensionLabel": "延伸服務",
+    "toolsLabel": "常用技術",
+    "verbs": {
+      "build": "開發",
+      "deploy": "部署",
+      "operate": "維運"
+    },
+    "items": {
+      "backend": {
+        "title": "後端與 API 開發",
+        "description": "設計並開發產品背後的後端服務與 API，包含業務邏輯、資料儲存，以及與您現有系統的串接。",
+        "tools": "Go、Python、C++、PostgreSQL、MySQL"
+      },
+      "cloud": {
+        "title": "雲端部署與自動化",
+        "description": "架設雲端環境，並將軟體的打包與發布流程自動化，讓每次推出新版本都依循同一套可重複的流程。",
+        "tools": "AWS、Kubernetes、CI/CD（GitLab CI、Jenkins）"
+      },
+      "monitoring": {
+        "title": "系統監控與告警",
+        "description": "為系統加上監控、指標與告警，讓您隨時掌握服務狀態，問題發生時能及早發現。",
+        "tools": "Prometheus、Grafana"
+      },
+      "frontend": {
+        "title": "前端與網站",
+        "description": "專案有需要時，也提供網站與前端介面開發，並與後端服務整合。",
+        "tools": "Vue"
+      }
     }
+  },
+  "engagement": {
+    "title": "合作方式",
+    "description": "不確定哪一種適合？來信說明狀況，我們會建議合適的方式。",
+    "items": {
+      "project": {
+        "title": "專案制開發",
+        "description": "適合範圍明確的需求。先確認需求、交付項目與時程，再進行開發與交付。"
+      },
+      "consulting": {
+        "title": "技術顧問與架構諮詢",
+        "description": "適合想先釐清方向的團隊。我們檢視您現有的系統、架構或部署流程，提出具體可行的建議；是否由我們接手實作，由您決定。"
+      },
+      "maintenance": {
+        "title": "上線後的持續維護",
+        "description": "適合已經上線的系統。以長期合作的方式處理更新、修正與功能調整。維護工作採排程進行，不提供 24 小時即時支援。"
+      }
+    }
+  },
+  "products": {
+    "title": "自有產品",
+    "description": "除了接案服務，EscApe Labs 也持續開發自有產品。以下產品目前仍在開發階段，尚未正式推出。",
+    "items": {
+      "travel": {
+        "category": "App",
+        "status": "規劃中",
+        "name": "Travel App",
+        "note": "（暫定名稱）",
+        "description": "為自由行旅客設計的行程規劃 App，讓安排與管理旅程更簡單。"
+      },
+      "chess": {
+        "category": "遊戲",
+        "status": "早期開發",
+        "name": "萬棋之王",
+        "note": "",
+        "description": "融合不同棋類傳統與規則的回合制策略遊戲，初期以象棋與西洋棋為起點。"
+      }
+    }
+  },
+  "about": {
+    "title": "由工程師主導的獨立工作室",
+    "lead": "工作室規模精簡：與您討論需求的人，就是負責設計、開發與交付的人。",
+    "intro": "我們服務新創團隊，以及沒有專職工程團隊的企業；除了把系統做出來，也會把技術上的選擇向您說明清楚。",
+    "background": "工作室的技術背景，來自在產品公司開發系統與雲端服務的經驗，主要處理高可用性（High Availability）與分散式系統，也就是必須長時間穩定運作、不能輕易中斷的服務。",
+    "focus": "也因此，我們重視務實的工程：軟體不只要開發出來，還要能順利部署、看得到運作狀況，並在上線後長期維護。",
+    "nameTitle": "名稱的由來",
+    "brand": {
+      "esc": "鍵盤上的 Esc 鍵，代表程式邏輯、跳脫框架，以及替難題找到出路。",
+      "ape": "代表演化：技術持續進步，經驗與智慧不斷累積。",
+      "labs": "代表實驗精神與技術探索，以及由此而來的突破。"
+    }
+  },
+  "contact": {
+    "title": "談談您的專案",
+    "description": "每個專案皆個別報價，依範圍、複雜度、時程與交付內容而定。",
+    "include": "來信時簡單說明想解決的問題、目前使用的系統或工具，以及期望的時程即可。",
+    "factsLabel": "聯絡資訊",
+    "facts": {
+      "location": {
+        "label": "所在地",
+        "value": "台灣（UTC+8）"
+      },
+      "response": {
+        "label": "回覆時間",
+        "value": "通常於兩個工作天內回覆"
+      },
+      "languages": {
+        "label": "溝通語言",
+        "value": "中文、英文"
+      }
+    },
+    "cta": "洽詢報價",
+    "subject": "專案洽詢",
+    "copy": "複製信箱",
+    "copied": "已複製信箱",
+    "copyFailed": "無法複製，請直接選取信箱。"
   }
+}
