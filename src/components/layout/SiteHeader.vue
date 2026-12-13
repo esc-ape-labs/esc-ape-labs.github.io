@@ -1,7 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { Menu, X } from '@lucide/vue'
+import { sections } from '../../config/site'
+import {
+  activeSection,
+  scrollToSection,
+  scrollToTop,
+} from '../../composables/sections'
 
 const route = useRoute()
 const router = useRouter()
@@ -15,62 +22,174 @@ const nextLocale = computed(() =>
   currentLocale.value === 'en' ? 'zh-TW' : 'en'
 )
 
-const navigation = [
-  { key: 'services', hash: 'services' },
-  { key: 'portfolio', hash: 'portfolio' },
-  { key: 'products', hash: 'products' },
-  { key: 'about', hash: 'about' },
-]
+// Contact is shown as a button of its own, not as a navigation item.
+const navigation = sections.filter((section) => section !== 'contact')
+
+const header = ref<HTMLElement | null>(null)
+const menuButton = ref<HTMLButtonElement | null>(null)
+const menuOpen = ref(false)
+
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+  }
+)
 
 function switchLocale() {
   const target = route.fullPath.replace(
-    /^\/(zh-TW|en)(?=\/|$)/,
+    /^\/(zh-TW|en)(?=\/|$|#|\?)/,
     `/${nextLocale.value}`
   )
 
   router.push(target)
 }
+
+// The router ignores a link to the hash that is already in the URL, so a
+// visitor who scrolled away and clicks the same link again is scrolled here.
+function goTo(section: string) {
+  menuOpen.value = false
+
+  if (route.hash === `#${section}`) {
+    scrollToSection(section)
+  }
+}
+
+// Likewise, the logo links to the page the visitor is already on.
+function goHome() {
+  menuOpen.value = false
+
+  if (!route.hash) {
+    scrollToTop()
+  }
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && menuOpen.value) {
+    menuOpen.value = false
+    menuButton.value?.focus()
+  }
+}
+
+function onPointerDown(event: PointerEvent) {
+  if (menuOpen.value && !header.value?.contains(event.target as Node)) {
+    menuOpen.value = false
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  document.addEventListener('pointerdown', onPointerDown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  document.removeEventListener('pointerdown', onPointerDown)
+})
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
+  <header
+    ref="header"
+    class="sticky top-0 z-50 border-b border-line bg-ground"
+  >
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 md:gap-6">
 
       <RouterLink
         :to="`/${currentLocale}`"
-        class="text-xl font-bold tracking-tight text-white"
+        class="flex shrink-0 items-center rounded-sm"
+        @click="goHome"
       >
-        EscApe Labs<span class="text-sky-400">.</span>
+        <img
+          src="/images/logo-text.svg"
+          alt="EscApe Labs"
+          width="1825"
+          height="621"
+          class="h-9 w-auto md:h-11"
+        />
       </RouterLink>
 
-      <nav class="hidden items-center gap-7 md:flex">
+      <nav
+        class="hidden items-center gap-8 md:flex"
+        :aria-label="t('navigation.label')"
+      >
         <RouterLink
-          v-for="item in navigation"
-          :key="item.key"
-          :to="`/${currentLocale}#${item.hash}`"
-          class="text-sm text-slate-300 transition hover:text-sky-400"
+          v-for="section in navigation"
+          :key="section"
+          :to="`/${currentLocale}#${section}`"
+          class="rounded-sm py-2 text-sm underline-offset-8 transition-colors"
+          :class="
+            activeSection === section
+              ? 'text-ink underline decoration-accent-bright decoration-2'
+              : 'text-muted hover:text-ink'
+          "
+          :aria-current="activeSection === section ? 'location' : 'false'"
+          @click="goTo(section)"
         >
-          {{ t(`navigation.${item.key}`) }}
+          {{ t(`navigation.${section}`) }}
         </RouterLink>
       </nav>
 
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-1 md:gap-3">
         <button
+          type="button"
+          class="inline-flex h-11 min-w-11 items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-sm"
+          :aria-label="t('navigation.switchLanguage')"
           @click="switchLocale"
-          class="text-sm font-medium text-slate-300 hover:text-sky-400"
-          :aria-label="nextLocale === 'en' ? 'Switch to English' : '切換至繁體中文'"
         >
-          {{ currentLocale === 'en' ? '繁中' : 'EN' }}
+          <span :class="currentLocale === 'zh-TW' ? 'font-semibold text-ink' : 'text-muted'">繁中</span>
+          <span class="text-muted" aria-hidden="true">/</span>
+          <span :class="currentLocale === 'en' ? 'font-semibold text-ink' : 'text-muted'">EN</span>
         </button>
 
         <RouterLink
           :to="`/${currentLocale}#contact`"
-          class="rounded-md bg-sky-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+          class="hidden h-11 items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-accent-bright transition-colors hover:text-ink min-[360px]:inline-flex md:h-10 md:bg-accent md:px-4 md:text-on-accent md:hover:bg-accent-hover md:hover:text-on-accent"
+          @click="goTo('contact')"
         >
           {{ t('navigation.contact') }}
         </RouterLink>
+
+        <button
+          ref="menuButton"
+          type="button"
+          class="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink md:hidden"
+          :aria-label="menuOpen ? t('navigation.closeMenu') : t('navigation.openMenu')"
+          :aria-expanded="menuOpen"
+          aria-controls="mobile-navigation"
+          @click="menuOpen = !menuOpen"
+        >
+          <X v-if="menuOpen" :size="24" aria-hidden="true" />
+          <Menu v-else :size="24" aria-hidden="true" />
+        </button>
       </div>
 
     </div>
+
+    <nav
+      v-show="menuOpen"
+      id="mobile-navigation"
+      class="border-t border-line px-4 pb-6 pt-2 sm:px-6 md:hidden"
+      :aria-label="t('navigation.label')"
+    >
+      <RouterLink
+        v-for="section in navigation"
+        :key="section"
+        :to="`/${currentLocale}#${section}`"
+        class="flex min-h-12 items-center border-b border-line text-ink"
+        :aria-current="activeSection === section ? 'location' : 'false'"
+        @click="goTo(section)"
+      >
+        {{ t(`navigation.${section}`) }}
+      </RouterLink>
+
+      <RouterLink
+        :to="`/${currentLocale}#contact`"
+        class="mt-6 flex min-h-12 items-center justify-center rounded-md bg-accent px-4 font-semibold text-on-accent"
+        @click="goTo('contact')"
+      >
+        {{ t('navigation.contact') }}
+      </RouterLink>
+    </nav>
   </header>
 </template>

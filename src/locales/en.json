@@ -1,19 +1,145 @@
 {
-    "brand": "EscApe Labs",
-    "navigation": {
-      "services": "Services",
-      "portfolio": "Portfolio",
-      "products": "Products",
-      "about": "About",
-      "contact": "Contact"
+  "brand": "EscApe Labs",
+  "meta": {
+    "title": "EscApe Labs | Independent Software Engineering Studio",
+    "description": "EscApe Labs is an independent software engineering studio in Taiwan. We build backend systems and APIs, set up cloud deployment, and add monitoring for startups and small and mid-sized businesses."
+  },
+  "a11y": {
+    "skip": "Skip to main content",
+    "bannerAlt": "Silhouettes showing evolution from an ape to a person working at a computer, with the slogan: Think Beyond. Break Through."
+  },
+  "navigation": {
+    "label": "Main navigation",
+    "footerLabel": "Footer navigation",
+    "services": "Services",
+    "engagement": "How we work",
+    "products": "Products",
+    "about": "About",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Switch to Traditional Chinese"
+  },
+  "hero": {
+    "title": {
+      "build": "Build smarter.",
+      "deploy": "Deploy better.",
+      "operate": "Operate reliably."
     },
-    "hero": {
-      "title": "Build smarter. Deploy better. Operate reliably.",
-      "description": "Practical software engineering, from development to deployment and beyond.",
-      "cta": "Explore Our Services"
+    "description": "EscApe Labs is an independent software engineering studio. We help startups and small and mid-sized businesses build their backend, deploy it to the cloud, and keep it running reliably.",
+    "cta": "Explore our services"
+  },
+  "footer": {
+    "tagline": "Independent software engineering studio.",
+    "copyright": "All rights reserved."
+  },
+  "services": {
+    "title": "Engineering services, from first build to stable operation",
+    "description": "You can engage us for one service or for all three. The technologies listed are the ones we use most often; what we use on your project depends on your needs and the systems you already have.",
+    "extensionLabel": "Additional service",
+    "toolsLabel": "Commonly used",
+    "verbs": {
+      "build": "Build",
+      "deploy": "Deploy",
+      "operate": "Operate"
     },
-    "footer": {
-      "tagline": "Building reliable software solutions through engineering.",
-      "copyright": "All rights reserved."
+    "items": {
+      "backend": {
+        "title": "Backend & API development",
+        "description": "We design and build the backend services and APIs behind your product: business logic, data storage, and integration with the systems you already use.",
+        "tools": "Go, Python, C++, PostgreSQL, MySQL"
+      },
+      "cloud": {
+        "title": "Cloud & DevOps",
+        "description": "We set up your cloud environment and automate building and releasing your software, so every new version goes out through the same repeatable process.",
+        "tools": "AWS, Kubernetes, CI/CD (GitLab CI, Jenkins)"
+      },
+      "monitoring": {
+        "title": "Monitoring & reliability",
+        "description": "We add monitoring, metrics, and alerting to your system, so you can see how your services are doing and catch problems early.",
+        "tools": "Prometheus, Grafana"
+      },
+      "frontend": {
+        "title": "Frontend & web",
+        "description": "When a project calls for it, we also build the website or frontend interface and connect it to the backend services.",
+        "tools": "Vue"
+      }
     }
+  },
+  "engagement": {
+    "title": "Ways to work with us",
+    "description": "Not sure which one fits? Email us about your situation and we will suggest one.",
+    "items": {
+      "project": {
+        "title": "Project-based development",
+        "description": "For work with a defined scope. We agree on the requirements, deliverables, and timeline first, then build and hand over."
+      },
+      "consulting": {
+        "title": "Technical consulting & architecture review",
+        "description": "For teams that want to settle the direction first. We review your existing system, architecture, or deployment process and give you concrete recommendations. Whether we also do the implementation is up to you."
+      },
+      "maintenance": {
+        "title": "Ongoing maintenance",
+        "description": "For systems that are already live. We take care of updates, fixes, and adjustments under a longer-term agreement. The work is scheduled with you; it is not an on-call service."
+      }
+    }
+  },
+  "products": {
+    "title": "Products built in-house",
+    "description": "Alongside client work, EscApe Labs designs and builds its own products. The products below are still in development and have not been released.",
+    "items": {
+      "travel": {
+        "category": "App",
+        "status": "In planning",
+        "name": "Travel App",
+        "note": " (working title)",
+        "description": "An itinerary planning app for independent travelers, designed to make organizing and managing a trip simpler."
+      },
+      "chess": {
+        "category": "Game",
+        "status": "Early development",
+        "name": "萬棋之王",
+        "note": "",
+        "description": "A turn-based strategy game that brings different chess traditions and rule systems together, starting with Chinese chess and Western chess."
+      }
+    }
+  },
+  "about": {
+    "title": "An independent, engineering-led studio",
+    "lead": "The studio is small by design: the people you talk to are the people who design, build, and deliver the work.",
+    "intro": "We work with startups and with businesses that do not have an engineering team of their own. Besides building the system, we explain the technical choices to you in plain terms.",
+    "background": "The studio's engineering background comes from building backend and cloud services at a product company, with a focus on high availability and distributed systems: services that have to keep running and cannot simply be taken offline.",
+    "focus": "That is why our focus is practical engineering: software built so that it can be deployed, monitored, and maintained long after launch.",
+    "nameTitle": "Behind the name",
+    "brand": {
+      "esc": "The Escape key. It stands for programming logic, breaking with convention, and finding a way out of difficult problems.",
+      "ape": "Evolution: technology that keeps advancing and knowledge that keeps accumulating.",
+      "labs": "Experimentation and technical exploration, and the breakthroughs that come from them."
+    }
+  },
+  "contact": {
+    "title": "Tell us about your project",
+    "description": "We quote each project individually, based on its scope, complexity, timeline, and what we are responsible for delivering.",
+    "include": "A short email is enough to start: the problem you want to solve, the system or tools you have now, and your timeline.",
+    "factsLabel": "Contact details",
+    "facts": {
+      "location": {
+        "label": "Location",
+        "value": "Taiwan (UTC+8)"
+      },
+      "response": {
+        "label": "Reply time",
+        "value": "Usually within two business days"
+      },
+      "languages": {
+        "label": "Languages",
+        "value": "English, Chinese"
+      }
+    },
+    "cta": "Request a quote",
+    "subject": "Project inquiry",
+    "copy": "Copy address",
+    "copied": "Address copied",
+    "copyFailed": "Couldn't copy. Please select the address instead."
   }
+}
