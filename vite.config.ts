@@ -5,6 +5,10 @@ import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 
 const locales = ['zh-TW', 'en']
+const defaultLocale = 'zh-TW'
+
+// Where the site is published. Link previews need full addresses; index.html repeats it.
+const siteUrl = 'https://esc-ape-labs.github.io'
 
 function escapeHtml(value: string) {
   return value
@@ -13,12 +17,22 @@ function escapeHtml(value: string) {
     .replaceAll('<', '&lt;')
 }
 
+/** Replaces the content of one <meta> tag, found by its name or property. */
+function setMeta(html: string, key: string, content: string) {
+  return html.replace(
+    new RegExp(`(<meta\\s+(?:name|property)="${key}"\\s+content=")[^"]*"`),
+    (_, start: string) => `${start}${escapeHtml(content)}"`
+  )
+}
+
 /**
  * GitHub Pages only serves static files, so the Vue Router history routes need
  * real files behind them. After the build this writes:
- * - `<locale>/index.html` for each language, with that language's lang, title
- *   and description, so direct visits, refreshes and link previews work;
- * - `404.html`, so any other path still boots the app, which redirects it.
+ * - `<locale>/index.html` for each language, with that language's lang, title,
+ *   description and link-preview image, so direct visits, refreshes and link
+ *   previews work;
+ * - `index.html` and `404.html` in the default language, so the root address
+ *   previews correctly and any other path still boots the app, which redirects it.
  */
 function localizedPages(): Plugin {
   let root = ''
@@ -34,38 +48,36 @@ function localizedPages(): Plugin {
     closeBundle() {
       const template = readFileSync(resolve(outDir, 'index.html'), 'utf8')
 
-      for (const locale of locales) {
+      const localize = (locale: string) => {
         const messages = JSON.parse(
           readFileSync(resolve(root, `src/locales/${locale}.json`), 'utf8')
         )
-        const title = escapeHtml(messages.meta.title)
-        const description = escapeHtml(messages.meta.description)
+        const { title, description, shareImageAlt } = messages.meta
 
-        const html = template
+        let html = template
           .replace(/<html lang="[^"]*"/, `<html lang="${locale}"`)
-          .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-          .replace(
-            /(<meta\s+name="description"\s+content=")[^"]*"/,
-            `$1${description}"`
-          )
-          .replace(
-            /(<meta\s+property="og:title"\s+content=")[^"]*"/,
-            `$1${title}"`
-          )
-          .replace(
-            /(<meta\s+property="og:description"\s+content=")[^"]*"/,
-            `$1${description}"`
-          )
-          .replace(
-            /(<meta\s+property="og:locale"\s+content=")[^"]*"/,
-            `$1${locale.replace('-', '_')}"`
-          )
+          .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
 
-        mkdirSync(resolve(outDir, locale), { recursive: true })
-        writeFileSync(resolve(outDir, locale, 'index.html'), html)
+        html = setMeta(html, 'description', description)
+        html = setMeta(html, 'og:title', title)
+        html = setMeta(html, 'og:description', description)
+        html = setMeta(html, 'og:locale', locale.replace('-', '_'))
+        html = setMeta(html, 'og:url', `${siteUrl}/${locale}/`)
+        html = setMeta(html, 'og:image', `${siteUrl}/images/share-${locale}.png`)
+        html = setMeta(html, 'og:image:alt', shareImageAlt)
+
+        return html
       }
 
-      writeFileSync(resolve(outDir, '404.html'), template)
+      for (const locale of locales) {
+        mkdirSync(resolve(outDir, locale), { recursive: true })
+        writeFileSync(resolve(outDir, locale, 'index.html'), localize(locale))
+      }
+
+      // The root address and unknown paths end up on the default language.
+      const fallback = localize(defaultLocale)
+      writeFileSync(resolve(outDir, 'index.html'), fallback)
+      writeFileSync(resolve(outDir, '404.html'), fallback)
     },
   }
 }

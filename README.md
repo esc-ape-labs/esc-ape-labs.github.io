@@ -28,12 +28,26 @@ changes so hot reload still works. `vite.config.ts` turns this on by itself.
 | `src/components/layout/` | Header and footer. |
 | `src/style.css` | Colours, typeface and other design tokens. |
 | `public/` | Images, fonts and icons, served as they are. |
+| `tools/share-image.html` | Source of the link-preview images (`public/images/share-*.png`). How to render them is at the top of the file. |
+| `tools/originals/` | The banner artwork as PNG. The site serves WebP copies from `public/images/`, made at quality 90 (for example `cwebp -q 90 banner.png -o banner.webp`). |
+| `.github/workflows/deploy.yml` | Builds and publishes the site. |
 
 ## Build output
 
 GitHub Pages only serves static files, so the build writes a real page for each
 language (`dist/zh-TW/index.html`, `dist/en/index.html`), each with its own
-title and description, plus `dist/404.html` so any other address still loads the
-site. This is done by the `localized-pages` plugin in `vite.config.ts`.
+title, description and link-preview image. `dist/index.html` and `dist/404.html`
+are copies of the Traditional Chinese page, so the root address previews
+correctly and any other address still loads the site. This is done by the
+`localized-pages` plugin in `vite.config.ts`.
 
-Publishing is not automated: this repository has no deployment workflow yet.
+## Publishing
+
+Every push to `main` is built and published to GitHub Pages by
+`.github/workflows/deploy.yml`; it can also be started by hand from the Actions
+tab. In the repository settings, Pages > Source has to be set to "GitHub
+Actions".
+
+The link-preview images are not built automatically. Render them again with
+`tools/share-image.html` when the headline, tagline or core service titles
+change.

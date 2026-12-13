@@ -1,0 +1,173 @@
+<!doctype html>
+<!--
+  Source of the link-preview images (public/images/share-zh-TW.png and share-en.png).
+  It is not part of the site: open it in a 1200x630 window and take a screenshot.
+  The text comes from src/locales, so render both images again when the headline,
+  the tagline or the three core service titles change.
+
+  Run from the repository root, once per language (zh-TW, en):
+
+    chrome --headless=new --hide-scrollbars --allow-file-access-from-files \
+      --virtual-time-budget=5000 --window-size=1200,630 \
+      --screenshot=public/images/share-zh-TW.png "file:///<path to repo>/tools/share-image.html?lang=zh-TW"
+
+  Chinese text is drawn with a font installed on the machine that renders it.
+-->
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: "Archivo";
+        font-weight: 400 800;
+        src: url("../public/fonts/archivo-latin.woff2") format("woff2");
+      }
+
+      /* Same palette as src/style.css. */
+      :root {
+        --ground: #090a12;
+        --line: #262a3c;
+        --ink: #f2f3f9;
+        --muted: #a2a7bf;
+        --accent-bright: #9ca4ff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: "Archivo", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 60px 72px 0;
+      }
+
+      .logo {
+        display: block;
+        height: 80px;
+        width: auto;
+      }
+
+      .tagline {
+        color: var(--muted);
+        font-size: 26px;
+      }
+
+      /* The artwork has a black background; it is screen-blended onto the page colour, as on the site. */
+      .banner {
+        isolation: isolate;
+        margin-top: 4px;
+        background: var(--ground);
+        /* Shows a 260px band of the artwork: its empty top and bottom are cut so the text below still fits. */
+        height: 260px;
+        overflow: hidden;
+      }
+
+      .banner img {
+        display: block;
+        width: 1200px;
+        height: auto;
+        margin-top: -31px;
+        mix-blend-mode: screen;
+        filter: contrast(1.12);
+      }
+
+      .text {
+        padding: 22px 72px 0;
+      }
+
+      h1 {
+        font-size: 50px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+
+      :lang(zh-TW) h1 {
+        font-size: 56px;
+        letter-spacing: 0;
+      }
+
+      h1 span + span {
+        margin-left: 0.22em;
+      }
+
+      :lang(zh-TW) h1 span + span {
+        margin-left: 0;
+      }
+
+      .services {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 26px;
+        white-space: nowrap;
+      }
+
+      .services i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-bright);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <img class="logo" src="../public/images/logo-text.svg" alt="" />
+      <p class="tagline" id="tagline"></p>
+    </div>
+
+    <div class="banner">
+      <img src="originals/banner.png" alt="" />
+    </div>
+
+    <div class="text">
+      <h1 id="title"></h1>
+      <p class="services" id="services"></p>
+    </div>
+
+    <script>
+      const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh-TW'
+      document.documentElement.lang = lang
+
+      fetch(`../src/locales/${lang}.json`)
+        .then((response) => response.json())
+        .then((messages) => {
+          // The tagline is a sentence in English; the full stop is dropped here.
+          document.getElementById('tagline').textContent = messages.footer.tagline.replace(/[.。]$/, '')
+
+          const title = document.getElementById('title')
+          for (const part of ['build', 'deploy', 'operate']) {
+            const span = document.createElement('span')
+            span.textContent = messages.hero.title[part]
+            title.append(span)
+          }
+
+          const services = document.getElementById('services')
+          ;['backend', 'cloud', 'monitoring'].forEach((key, index) => {
+            if (index > 0) services.append(document.createElement('i'))
+            const span = document.createElement('span')
+            span.textContent = messages.services.items[key].title
+            services.append(span)
+          })
+        })
+    </script>
+  </body>
+</html>

@@ -76,15 +76,15 @@ onBeforeUnmount(() => {
         <picture>
           <source
             media="(max-width: 639px), (max-width: 899px) and (orientation: portrait)"
-            srcset="/images/banner-mobile.png"
+            srcset="/images/banner-mobile.webp"
             width="1048"
             height="592"
           />
           <img
-            src="/images/banner.png"
+            src="/images/banner.webp"
             :alt="t('a11y.bannerAlt')"
             width="1672"
-            height="361"
+            height="475"
             class="block h-auto w-full mix-blend-screen contrast-[1.12]"
             fetchpriority="high"
           />

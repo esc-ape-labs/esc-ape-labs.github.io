@@ -2,7 +2,8 @@
   "brand": "EscApe Labs",
   "meta": {
     "title": "EscApe Labs | 軟體開發工作室",
-    "description": "EscApe Labs 是位於台灣的軟體開發工作室，為新創團隊與中小企業提供後端與 API 開發、雲端部署與自動化，以及系統監控服務。"
+    "description": "EscApe Labs 是位於台灣的軟體開發工作室，為新創團隊與中小企業提供後端與 API 開發、雲端部署與自動化，以及系統監控服務。",
+    "shareImageAlt": "EscApe Labs 標誌與從猿演化到工程師的剪影，下方是標語：開發更聰明，部署更穩健，維運更可靠。"
   },
   "a11y": {
     "skip": "跳至主要內容",
