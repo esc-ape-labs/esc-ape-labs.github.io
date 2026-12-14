@@ -100,13 +100,14 @@ const engagements = ['project', 'consulting', 'maintenance']
               <HeadingText :text="t('services.security.title')" />
             </p>
 
+            <!-- What we offer first, at full strength; why it matters under it, quieter, as on the rest of the site. -->
             <div class="max-w-2xl space-y-5 leading-relaxed">
-              <p class="text-muted">
-                {{ t('services.security.why') }}
-              </p>
-
               <p>
                 {{ t('services.security.offer') }}
+              </p>
+
+              <p class="text-muted">
+                {{ t('services.security.why') }}
               </p>
             </div>
           </div>
