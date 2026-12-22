@@ -105,8 +105,9 @@ onBeforeUnmount(() => {
         />
       </RouterLink>
 
+      <!-- The page links sit on the right, next to the language and contact controls. -->
       <nav
-        class="hidden items-center gap-8 md:flex"
+        class="ml-auto hidden items-center gap-8 md:flex"
         :aria-label="t('navigation.label')"
       >
         <RouterLink
