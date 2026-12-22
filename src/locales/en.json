@@ -3,7 +3,7 @@
   "meta": {
     "home": {
       "title": "EscApe Labs | Independent Software Engineering Studio",
-      "description": "EscApe Labs is an independent software engineering studio in Taiwan. We build backend systems and APIs, set up cloud deployment, and add monitoring for startups and small and mid-sized businesses."
+      "description": "EscApe Labs is a software studio in Taiwan. We build our own products and offer backend, cloud, and monitoring setup to startups and smaller businesses."
     },
     "services": {
       "title": "Services | EscApe Labs",
@@ -17,7 +17,7 @@
       "title": "Products | EscApe Labs",
       "description": "Alongside client work, EscApe Labs designs and builds its own products. The products below are still in development and have not been released."
     },
-    "shareImageAlt": "The EscApe Labs logo above silhouettes showing evolution from an ape to an engineer at a computer, with the headline: You bring the idea. We handle the software."
+    "shareImageAlt": "The EscApe Labs logo above silhouettes showing evolution from an ape to an engineer at a computer, with the headline: Where good ideas become real."
   },
   "a11y": {
     "skip": "Skip to main content",
@@ -38,21 +38,24 @@
   },
   "hero": {
     "title": {
-      "first": "You bring the idea.",
-      "second": "We handle the software."
+      "first": "Where good ideas",
+      "second": "become real."
     },
-    "description": "You do not need to study the technology or hire your own engineers. We build it, get it live, and maintain it afterwards.",
+    "description": "We are a software studio. We build our own products, and we turn our clients' ideas into software that keeps running reliably after launch.",
     "cta": "Explore our services"
   },
   "home": {
-    "services": {
-      "title": "We build your software, get it live, and set up the monitoring around it",
-      "items": {
-        "build": "We turn your requirements into backend services and APIs, connected to the systems you already use.",
-        "deploy": "We set up your cloud environment and automate releases, so every update ships the same way.",
-        "operate": "We add monitoring and alerts, so you see how things are running and hear about problems early."
+    "ideas": {
+      "title": "Two kinds of ideas, one way of building",
+      "clients": {
+        "title": "Your ideas",
+        "body": "Bring us an idea, and we take it from development through launch and ongoing maintenance. You do not need an engineering team of your own first.",
+        "link": "See services and how we work"
       },
-      "link": "See services and how we work"
+      "own": {
+        "title": "Our own ideas",
+        "body": "We also build our own products. They are still being planned and developed, and have not been released."
+      }
     },
     "about": {
       "title": "About the studio",
@@ -66,30 +69,37 @@
     "copyright": "All rights reserved."
   },
   "services": {
+    "hero": {
+      "title": {
+        "first": "You bring the idea.",
+        "second": "We handle the software."
+      },
+      "description": "You do not need to study the technology or hire your own engineers. We build it, get it live, and maintain it afterwards."
+    },
     "title": "Engineering services, from first build to stable operation",
-    "description": "You can engage us for one service or for all three. The technologies listed are the ones we use most often; what we use on your project depends on your needs and the systems you already have.",
+    "description": "You can engage us for any one of the three core services, or for a combination of them. The technologies listed are the ones we use most often; what we use on your project depends on your needs and the systems you already have.",
     "extensionLabel": "Additional service",
     "toolsLabel": "Commonly used",
     "security": {
       "label": "Security updates",
       "title": "Known vulnerabilities should not stay in your system",
       "why": "After launch, vulnerabilities keep being found in the operating system, frameworks, and packages your software depends on, and each one is published under a CVE number. Automated tools, now aided by AI, are making it faster to scan for and exploit these known flaws. Many security incidents begin not with a new kind of attack but with a published vulnerability that was left unpatched.",
-      "offer": "We provide regular security updates: on an agreed schedule, we check your system and patch known CVEs, so that updating is routine work and not a repair after something has gone wrong. We also take on existing systems that we did not build. You can engage us for this alone or as part of ongoing maintenance.",
+      "offer": "We provide regular security updates. On an agreed schedule, we check your system, assess how known CVEs affect it and how best to fix them, and apply the updates once compatibility is confirmed and tests have passed. Updating becomes routine work, not a repair after something has gone wrong. We also take on existing systems that we did not build. You can engage us for this alone or as part of ongoing maintenance.",
       "steps": {
         "inventory": {
           "title": "Inventory",
-          "description": "We list the operating system, frameworks, and packages your system uses, and the version of each."
+          "description": "We list the operating system, frameworks, and packages your system uses, with the current version of each and how up to date it is."
         },
         "match": {
           "title": "Match",
-          "description": "We compare them against published CVEs, find what is affected, and order the work by severity."
+          "description": "We compare them against published CVEs and related security advisories, find what is affected, and order the work by risk and impact."
         },
         "update": {
           "title": "Update",
-          "description": "We upgrade or patch, test before release, and leave a record of what changed."
+          "description": "We decide whether to upgrade or patch, apply the change, run the necessary tests before release, and leave a record of what was done."
         }
       },
-      "scope": "This service covers published vulnerabilities, on a schedule agreed as part of the engagement. It is not 24-hour incident response, and it is not a penetration test or a security audit."
+      "scope": "This service covers published vulnerabilities; the schedule and what is included are agreed as part of the engagement. It does not include 24-hour incident response, penetration testing, or a security audit."
     },
     "verbs": {
       "build": "Build",
@@ -99,12 +109,12 @@
     "items": {
       "backend": {
         "title": "Backend & API development",
-        "description": "We design and build the backend services and APIs behind your product: business logic, data storage, and integration with the systems you already use.",
+        "description": "We design and build the backend services and APIs behind your product: business logic, data processing and storage, and integration with the systems you already use.",
         "tools": "Go, Python, C++, PostgreSQL, MySQL"
       },
       "cloud": {
         "title": "Cloud & DevOps",
-        "description": "We set up your cloud environment and automate building and releasing your software, so every new version goes out through the same repeatable process.",
+        "description": "We set up your cloud environment and automate building, testing, and releasing your software, so every new version goes out through the same repeatable process.",
         "tools": "AWS, Kubernetes, CI/CD (GitLab\u00a0CI, Jenkins)"
       },
       "monitoring": {
@@ -121,7 +131,7 @@
   },
   "engagement": {
     "title": "Ways to work with us",
-    "description": "Not sure which one fits? Email us about your situation and we will suggest one.",
+    "description": "Not sure which one fits? Email us about your situation and we will work out a suitable one with you.",
     "items": {
       "project": {
         "title": "Project-based development",
@@ -129,11 +139,11 @@
       },
       "consulting": {
         "title": "Technical consulting & architecture review",
-        "description": "For teams that want to settle the direction first. We review your existing system, architecture, or deployment process and give you concrete recommendations. Whether we also do the implementation is up to you."
+        "description": "For teams that want to settle the technical direction first. We review your existing system, architecture, or deployment process and give you concrete recommendations. Whether we also do the implementation afterwards is up to you."
       },
       "maintenance": {
         "title": "Ongoing maintenance",
-        "description": "For systems that are already live. We take care of updates, fixes, and adjustments under a longer-term agreement. The work is scheduled with you; it is not an on-call service."
+        "description": "For systems that are already live. We take care of updates, fixes, and adjustments under a longer-term agreement, within a scope agreed with you. The work is scheduled with you; it is not an on-call service."
       }
     }
   },
@@ -160,8 +170,8 @@
   "about": {
     "title": "An independent, engineering-led studio",
     "lead": "The studio is small by design: the people you talk to are the people who design, build, and deliver the work.",
-    "intro": "We work with startups and with businesses that do not have an engineering team of their own. Besides building the system, we explain the technical choices to you in plain terms.",
-    "background": "The studio's engineering background comes from building backend and cloud services at a product company, with a focus on high availability and distributed systems: services that have to keep running and cannot simply be taken offline.",
+    "intro": "We work with startups and with businesses that do not have an engineering team of their own. Besides building the system, we explain the technical choices and the reasoning behind them in plain terms.",
+    "background": "The studio's engineering background comes from working on backend and cloud services at a product company, with a focus on high availability and distributed systems: services that have to keep running and cannot simply be taken offline.",
     "focus": "That is why our focus is practical engineering: software built so that it can be deployed, monitored, and maintained long after launch.",
     "nameTitle": "Behind the name",
     "brand": {

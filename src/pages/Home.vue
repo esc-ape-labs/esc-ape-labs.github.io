@@ -14,15 +14,19 @@ const mailto = useMailto()
 // The headline's two parts. Each is kept on one line; a narrow screen puts them on two.
 const headline = ['first', 'second']
 
-// The three steps of the services preview.
-const steps = ['build', 'deploy', 'operate']
+// The two kinds of ideas, in the order they are shown; swap them here. An idea with a page
+// of its own gets a link to it. The studio's own products have none until one has launched.
+const ideas: { key: string; page?: string }[] = [
+  { key: 'clients', page: 'services' },
+  { key: 'own' },
+]
 
 // The motto's three phrases, each kept unbroken: split after a comma or a full stop, in any of the site's languages.
 const mottoParts = computed(() => (t('home.about.motto').match(/[^，。.]+[，。.]?/g) ?? []).map((part) => part.trim()))
 
-// The first scroll down from the first screen lands on the services preview, lined up under the header.
-const servicesPreview = ref<HTMLElement | null>(null)
-useHeroSnap(servicesPreview)
+// The first scroll down from the first screen lands on the two kinds of ideas, lined up under the header.
+const ideasSection = ref<HTMLElement | null>(null)
+useHeroSnap(ideasSection)
 </script>
 
 <template>
@@ -60,8 +64,12 @@ useHeroSnap(servicesPreview)
 
       <!-- Hero introduction -->
       <section class="px-4 pb-16 pt-10 sm:px-6 md:pb-20 md:pt-12">
-        <div class="mx-auto max-w-6xl">
-          <h1 class="text-3xl font-semibold leading-[1.15] tracking-tight min-[360px]:text-4xl sm:text-5xl lg:text-[3.5rem]">
+        <div class="@container mx-auto max-w-6xl">
+          <!-- The second part of the Japanese headline is ten characters long: on phones it is sized to the column so it stays on one line. -->
+          <h1
+            class="font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:text-[3.5rem]"
+            :class="locale === 'ja' ? 'text-[min(2.25rem,9.8cqw)]' : 'text-3xl min-[360px]:text-4xl'"
+          >
             <span
               v-for="part in headline"
               :key="part"
@@ -94,38 +102,39 @@ useHeroSnap(servicesPreview)
       </section>
     </div>
 
-    <!-- Services preview: the banner's timeline carries on as build, deploy, operate. -->
-    <section ref="servicesPreview" class="px-4 sm:px-6">
-      <div class="mx-auto max-w-6xl py-20 md:py-28">
-        <h2 class="max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">
-          <HeadingText :text="t('home.services.title')" />
+    <!-- Two kinds of ideas, side by side and split by a line, like the two halves of the heading
+         above them; on phones they stack. -->
+    <section ref="ideasSection" class="px-4 sm:px-6">
+      <div class="mx-auto max-w-6xl pb-16 pt-20 md:pb-24 md:pt-28">
+        <h2 class="max-w-3xl text-balance text-3xl font-semibold tracking-tight md:text-4xl">
+          <HeadingText :text="t('home.ideas.title')" />
         </h2>
 
-        <!-- A line with a node per step, drawn like the banner's own line (same weight, same node size) so it reads as
-             that line carrying on. It runs down the side on phones and across the top from md up. -->
-        <ol class="mt-12 grid md:mt-16 md:grid-cols-3">
-          <li
-            v-for="step in steps"
-            :key="step"
-            class="relative border-l-2 border-ink pb-10 pl-6 before:absolute before:-left-px before:top-2.5 before:size-3 before:-translate-x-1/2 before:rounded-full before:bg-accent last:pb-0 md:border-l-0 md:border-t-2 md:pb-0 md:pl-0 md:pr-10 md:pt-9 md:before:-top-px md:before:left-0 md:before:-translate-y-1/2 md:before:translate-x-0"
+        <div class="mt-10 grid md:mt-14 md:grid-cols-2">
+          <div
+            v-for="(idea, index) in ideas"
+            :key="idea.key"
+            class="border-t border-line pt-8 md:border-t-0 md:py-2"
+            :class="index === 0 ? 'pb-8 md:pr-12' : 'md:border-l md:pl-12'"
           >
-            <h3 class="text-2xl font-semibold tracking-tight">
-              {{ t(`services.verbs.${step}`) }}
+            <h3 class="text-2xl font-semibold tracking-tight md:text-3xl">
+              <HeadingText :text="t(`home.ideas.${idea.key}.title`)" />
             </h3>
 
-            <p class="mt-3 max-w-sm leading-relaxed text-muted">
-              {{ t(`home.services.items.${step}`) }}
+            <p class="mt-4 max-w-md text-lg leading-relaxed text-muted">
+              {{ t(`home.ideas.${idea.key}.body`) }}
             </p>
-          </li>
-        </ol>
 
-        <RouterLink
-          :to="`/${locale}/services`"
-          class="mt-12 inline-flex min-h-12 items-center gap-2 font-semibold text-ink underline decoration-accent-bright decoration-2 underline-offset-8 transition-colors hover:text-accent-bright"
-        >
-          {{ t('home.services.link') }}
-          <ArrowRight :size="18" aria-hidden="true" />
-        </RouterLink>
+            <RouterLink
+              v-if="idea.page"
+              :to="`/${locale}/${idea.page}`"
+              class="mt-4 inline-flex min-h-12 items-center gap-2 font-semibold text-ink underline decoration-accent-bright decoration-2 underline-offset-8 transition-colors hover:text-accent-bright"
+            >
+              {{ t(`home.ideas.${idea.key}.link`) }}
+              <ArrowRight :size="18" class="shrink-0" aria-hidden="true" />
+            </RouterLink>
+          </div>
+        </div>
       </div>
     </section>
 
