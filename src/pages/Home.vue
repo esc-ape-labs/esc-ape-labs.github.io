@@ -31,8 +31,9 @@ useHeroSnap(ideasSection)
 
 <template>
   <div>
-    <!-- First screen: on large screens it fills the viewport under the header. -->
-    <div class="lg:flex lg:min-h-[calc(100svh-4.3125rem)] lg:flex-col lg:justify-center">
+    <!-- First screen: it fills the viewport under the header at every size, so nothing of the next
+         section shows before the visitor scrolls. On a screen too short for it, it simply runs longer. -->
+    <div class="flex min-h-[calc(100svh-4.3125rem)] flex-col justify-center">
       <!-- Hero banner -->
       <section class="lg:overflow-x-clip lg:px-6">
         <div class="mx-auto max-w-6xl">
