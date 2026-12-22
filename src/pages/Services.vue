@@ -3,9 +3,12 @@ import { useI18n } from 'vue-i18n'
 import ContactSection from '../components/ContactSection.vue'
 import HeadingText from '../components/HeadingText.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
-// In the order of the site headline: build, deploy, operate.
+// The headline's two parts. Each is kept on one line; a narrow screen puts them on two.
+const headline = ['first', 'second']
+
+// In the order the work is done: build, deploy, operate.
 const coreServices = [
   { key: 'backend', verb: 'build' },
   { key: 'cloud', verb: 'deploy' },
@@ -20,18 +23,36 @@ const engagements = ['project', 'consulting', 'maintenance']
 
 <template>
   <div>
-    <!-- Services -->
+    <!-- What a client gets, in one line -->
     <section class="px-4 sm:px-6">
-      <div class="mx-auto max-w-6xl pb-20 pt-14 md:pb-28 md:pt-20">
-        <h1 class="max-w-4xl text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl lg:leading-[1.15]">
-          <HeadingText :text="t('services.title')" />
+      <div class="mx-auto max-w-6xl pt-14 md:pt-20">
+        <h1 class="text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl lg:leading-[1.15]">
+          <span
+            v-for="part in headline"
+            :key="part"
+            class="inline-block"
+            :class="locale === 'en' ? 'mr-[0.22em]' : ''"
+          >{{ t(`services.hero.title.${part}`) }}</span>
         </h1>
 
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
+          {{ t('services.hero.description') }}
+        </p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="px-4 sm:px-6">
+      <div class="mx-auto max-w-6xl py-20 md:py-28">
+        <h2 class="max-w-3xl text-balance text-3xl font-semibold tracking-tight md:text-4xl">
+          <HeadingText :text="t('services.title')" />
+        </h2>
+
+        <p class="mt-4 max-w-2xl leading-relaxed text-muted">
           {{ t('services.description') }}
         </p>
 
-        <!-- Core services: one joined panel, in the order of the headline.
+        <!-- Core services: one joined panel, in the order the work is done.
              On large screens the three cards share their four rows (subgrid), so headings, text and labels line up. -->
         <div class="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-3">
           <article
@@ -43,9 +64,9 @@ const engagements = ['project', 'consulting', 'maintenance']
               {{ t(`services.verbs.${service.verb}`) }}
             </p>
 
-            <h2 class="mt-6 text-lg font-semibold leading-snug">
+            <h3 class="mt-6 text-lg font-semibold leading-snug">
               {{ t(`services.items.${service.key}.title`) }}
-            </h2>
+            </h3>
 
             <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">
               {{ t(`services.items.${service.key}.description`) }}
@@ -63,9 +84,9 @@ const engagements = ['project', 'consulting', 'maintenance']
         <!-- Extension service: deliberately lighter than the core panel -->
         <article class="mt-6 grid gap-4 rounded-xl border border-dashed border-line p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] md:items-baseline md:gap-8 md:p-8">
           <div>
-            <h2 class="text-lg font-semibold leading-snug">
+            <h3 class="text-lg font-semibold leading-snug">
               {{ t('services.items.frontend.title') }}
-            </h2>
+            </h3>
 
             <p class="mt-1 text-sm text-muted">
               {{ t('services.extensionLabel') }}
