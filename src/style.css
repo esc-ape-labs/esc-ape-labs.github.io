@@ -42,6 +42,40 @@
   --color-on-accent: #ffffff;
 }
 
+/* Light pages. The class sits on <html> in index.html, so it applies before any script runs;
+   take it off there and the whole site is dark again. The header and footer carry .theme-dark
+   and stay dark either way.
+   accent and accent-bright are one darker indigo here: on a light ground the lighter fill looked
+   washed out beside the link underlines, and white text on it was only just readable. */
+html.theme-light {
+  color-scheme: light;
+
+  --color-ground: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-line: #c5c9da;
+  --color-ink: #12142a;
+  --color-muted: #454a66;
+  --color-accent: #4650e6;
+  --color-accent-hover: #3a43cf;
+  --color-accent-bright: #4650e6;
+}
+
+/* The same values as @theme above, for the parts that stay dark on a light page. */
+.theme-dark {
+  color-scheme: dark;
+
+  --color-ground: #090a12;
+  --color-surface: #11131d;
+  --color-line: #262a3c;
+  --color-ink: #f2f3f9;
+  --color-muted: #a2a7bf;
+  --color-accent: #5a64f0;
+  --color-accent-hover: #4852de;
+  --color-accent-bright: #9ca4ff;
+
+  color: var(--color-ink);
+}
+
 @layer base {
   html {
     color-scheme: dark;
@@ -88,6 +122,72 @@
 }
 
 @layer components {
+  /* The brand artwork is drawn in white on black. On the dark ground it is screen-blended, so its
+     black disappears (the contrast boost first crushes the near-black noise, so no edge shows).
+     The box's own colour is set here and not with a utility class, so the light rule below can
+     replace it: while the picture loads, the box must not show. */
+  .banner-art {
+    isolation: isolate;
+    background: var(--color-ground);
+  }
+
+  .banner-art img {
+    mix-blend-mode: screen;
+    filter: contrast(1.12);
+  }
+
+  /* On the light ground the same file is shown in reverse: lightness is inverted and the hue kept,
+     so the figures turn dark and the line stays indigo. The layer on top lifts pure black to the
+     ink colour, and the whole box is then multiplied onto the page so its white disappears. */
+  html.theme-light .banner-art {
+    position: relative;
+    background: #ffffff;
+    mix-blend-mode: multiply;
+  }
+
+  html.theme-light .banner-art img {
+    mix-blend-mode: normal;
+    filter: invert(1) hue-rotate(180deg) contrast(1.12);
+  }
+
+  html.theme-light .banner-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    mix-blend-mode: lighten;
+    pointer-events: none;
+  }
+
+  /* Where the banner sits. These two queries must stay the reverse of each other and match the
+     <source media> in Home.vue, which picks the stacked artwork below 640px and on upright screens
+     below 900px, and the wide artwork everywhere else.
+     Wide artwork: it has empty margins left and right of its line, so the box is made that much
+     wider than the text column and the line starts and ends exactly on the column's edges. */
+  @media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
+    .banner-frame {
+      overflow-x: clip;
+      padding-inline: 1.5rem;
+    }
+
+    .banner-art {
+      margin-left: -5.95%;
+      width: 108.14%;
+    }
+  }
+
+  /* Stacked artwork on an upright tablet: kept to a phone's width, or its slogan grows as large
+     as the page's headline. */
+  @media (min-width: 640px) and (max-width: 899px) and (orientation: portrait) {
+    .banner-frame {
+      padding-inline: 1.5rem;
+    }
+
+    .banner-art {
+      max-width: 30rem;
+    }
+  }
+
   /* Section divider that echoes the banner's timeline: a hairline that starts at a node. */
   .section-rule {
     position: relative;
@@ -121,6 +221,13 @@
   letter-spacing: 0;
 }
 
+/* English lines run long in a column sized for Chinese: a column that holds about 42 Chinese
+   characters holds over 100 Latin ones. Paragraphs in the two widest text columns are held to
+   about 72 characters in English. Unlayered on purpose so it wins over the width utilities. */
+:lang(en) :is(p, dd, li):is(.max-w-2xl, .max-w-3xl) {
+  max-width: 34em;
+}
+
 /* Japanese pages put Japanese system fonts ahead of the Chinese ones. Both languages share
    many characters, and the Chinese fonts would draw them in their Taiwanese shapes. */
 html:lang(ja) {
@@ -132,4 +239,13 @@ html:lang(ja) {
 :lang(ja) :is(h1, h2, h3),
 .auto-phrase {
   word-break: auto-phrase;
+}
+
+/* A Japanese section heading can hold one twelve-character word (エンジニアリングサービス).
+   On a phone it is sized so that word fits on a line, and its last character is not left alone
+   on the next one. Unlayered on purpose so it wins over the size utility. */
+@media (max-width: 639px) {
+  :lang(ja) h2.text-3xl {
+    font-size: min(1.875rem, (100vw - 2rem) / 12.2);
+  }
 }

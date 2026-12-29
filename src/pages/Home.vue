@@ -1,15 +1,28 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ArrowRight } from '@lucide/vue'
 import ContactSection from '../components/ContactSection.vue'
 import HeadingText from '../components/HeadingText.vue'
-import { useMailto } from '../composables/contact'
 import { useHeroSnap } from '../composables/heroSnap'
+import { scrollToSection } from '../composables/sections'
 
 // The home page carries basic information only; the detail is on the Services and About pages.
 const { t, locale } = useI18n()
-const mailto = useMailto()
+const route = useRoute()
+
+// The quote link goes to the contact block at the foot of the page, where the mail button, the
+// address to copy and the reply time are together. A bare mail link does nothing for a visitor
+// with no mail program set up.
+const contactLink = computed(() => ({ path: route.path, hash: '#contact' }))
+
+// The router ignores a link to the address the visitor is already at, so a second click is scrolled here.
+function goToContact() {
+  if (route.hash === '#contact') {
+    scrollToSection('contact')
+  }
+}
 
 // The headline's two parts. Each is kept on one line; a narrow screen puts them on two.
 const headline = ['first', 'second']
@@ -33,16 +46,14 @@ useHeroSnap(ideasSection)
   <div>
     <!-- First screen: it fills the viewport under the header at every size, so nothing of the next
          section shows before the visitor scrolls. On a screen too short for it, it simply runs longer. -->
-    <div class="flex min-h-[calc(100svh-4.3125rem)] flex-col justify-center">
+    <div class="flex min-h-[calc(100svh-4.3125rem)] flex-col justify-center 2xl:pb-[8svh]">
       <!-- Hero banner -->
-      <section class="lg:overflow-x-clip lg:px-6">
+      <section class="banner-frame">
         <div class="mx-auto max-w-6xl">
           <!-- Phones and upright tablets get a stacked composition (figures above, slogan below) so the slogan stays readable.
-               The artwork sits on black, so it is screen-blended onto the page colour (the contrast boost first crushes its
-               near-black noise, so no edge shows).
-               The artwork has empty margins left and right of its line. On large screens the box is made that much wider
-               than the text column, so the line starts and ends exactly on the column's edges. -->
-          <div class="isolate bg-ground lg:-ml-[5.95%] lg:w-[108.14%]">
+               How the artwork is blended into the page, and how wide its box is at each size, is in src/style.css
+               (.banner-art, .banner-frame); the media query below must match the ones there. -->
+          <div class="banner-art">
             <picture>
               <source
                 media="(max-width: 639px), (max-width: 899px) and (orientation: portrait)"
@@ -55,7 +66,7 @@ useHeroSnap(ideasSection)
                 :alt="t('a11y.bannerAlt')"
                 width="1672"
                 height="475"
-                class="block h-auto w-full mix-blend-screen contrast-[1.12]"
+                class="block h-auto w-full"
                 fetchpriority="high"
               />
             </picture>
@@ -68,7 +79,7 @@ useHeroSnap(ideasSection)
         <div class="@container mx-auto max-w-6xl">
           <!-- The second part of the Japanese headline is ten characters long: on phones it is sized to the column so it stays on one line. -->
           <h1
-            class="font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:text-[3.5rem]"
+            class="font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:text-[3.5rem] 2xl:text-[4rem]"
             :class="locale === 'ja' ? 'text-[min(2.25rem,9.8cqw)]' : 'text-3xl min-[360px]:text-4xl'"
           >
             <span
@@ -86,18 +97,19 @@ useHeroSnap(ideasSection)
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
             <RouterLink
               :to="`/${locale}/services`"
-              class="inline-flex min-h-12 items-center gap-2 rounded-md bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+              class="inline-flex min-h-12 items-center gap-2 rounded-md bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover active:translate-y-px"
             >
               {{ t('hero.cta') }}
               <ArrowRight :size="18" aria-hidden="true" />
             </RouterLink>
 
-            <a
-              :href="mailto"
+            <RouterLink
+              :to="contactLink"
               class="inline-flex min-h-12 items-center font-semibold text-ink underline decoration-accent-bright decoration-2 underline-offset-8 transition-colors hover:text-accent-bright"
+              @click="goToContact"
             >
               {{ t('contact.cta') }}
-            </a>
+            </RouterLink>
           </div>
         </div>
       </section>
@@ -118,7 +130,7 @@ useHeroSnap(ideasSection)
             class="border-t border-line pt-8 md:border-t-0 md:py-2"
             :class="index === 0 ? 'pb-8 md:pr-12' : 'md:border-l md:pl-12'"
           >
-            <h3 class="text-2xl font-semibold tracking-tight md:text-3xl">
+            <h3 class="text-2xl font-semibold tracking-tight">
               <HeadingText :text="t(`home.ideas.${idea.key}.title`)" />
             </h3>
 
@@ -145,8 +157,10 @@ useHeroSnap(ideasSection)
         <div class="section-rule" aria-hidden="true" />
 
         <div class="grid gap-6 py-20 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8">
-          <!-- The motto is the main text of this block, so the section's heading is set smaller than it. -->
-          <h2 class="text-xl font-semibold tracking-tight md:text-2xl lg:pt-1">
+          <!-- The motto is the main text of this block, so the section's heading is set smaller than it and
+               stands beside it. Where there is no room beside it, it would be a small label stacked on a
+               heading, so it is kept for screen readers only. -->
+          <h2 class="sr-only text-xl font-semibold tracking-tight md:text-2xl lg:not-sr-only lg:pt-1">
             {{ t('home.about.title') }}
           </h2>
 

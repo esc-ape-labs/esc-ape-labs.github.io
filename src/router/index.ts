@@ -31,16 +31,17 @@ const router = createRouter({
       redirect: `/${defaultLocale}`,
     },
     ...localizedRoutes,
-    // Unknown pages stay in the language the visitor was already reading.
+    // Unknown pages go to the home page of the language the visitor was already reading, with a
+    // mark in the address that makes the layout say so (see SiteLayout.vue).
     ...locales
       .filter((locale) => locale !== defaultLocale)
       .map((locale) => ({
         path: `/${locale}/:rest(.+)`,
-        redirect: `/${locale}`,
+        redirect: { path: `/${locale}`, query: { missing: '1' } },
       })),
     {
       path: '/:pathMatch(.*)*',
-      redirect: `/${defaultLocale}`,
+      redirect: { path: `/${defaultLocale}`, query: { missing: '1' } },
     },
   ],
   scrollBehavior(to, from, savedPosition) {

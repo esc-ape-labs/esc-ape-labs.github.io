@@ -29,7 +29,7 @@ function goToContact() {
 </script>
 
 <template>
-  <footer class="border-t border-line px-4 sm:px-6">
+  <footer class="theme-dark border-t border-line bg-ground px-4 sm:px-6">
     <div class="mx-auto flex max-w-6xl flex-col gap-10 py-12 md:flex-row md:items-start md:justify-between">
 
       <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">

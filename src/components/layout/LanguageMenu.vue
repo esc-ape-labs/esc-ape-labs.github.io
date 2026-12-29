@@ -76,11 +76,12 @@ onBeforeUnmount(() => {
       @click="open = !open"
     >
       <Languages :size="18" class="text-muted" aria-hidden="true" />
-      <!-- On the narrowest phones the header has no room for the name; the icon and the label for screen readers remain. -->
-      <span class="hidden min-[400px]:inline">{{ localeNames[current].short }}</span>
+      <!-- The name shows from 375px. Below that the header has no room for it; under 400px the arrow
+           gives way to it. The label for screen readers is always there. -->
+      <span class="hidden min-[375px]:inline">{{ localeNames[current].short }}</span>
       <ChevronDown
         :size="16"
-        class="text-muted transition-transform"
+        class="hidden text-muted transition-transform min-[400px]:block"
         :class="open ? 'rotate-180' : ''"
         aria-hidden="true"
       />
@@ -89,7 +90,7 @@ onBeforeUnmount(() => {
     <ul
       v-show="open"
       id="language-list"
-      class="absolute right-0 top-full mt-2 min-w-40 rounded-md border border-line bg-surface p-1"
+      class="absolute right-0 top-full mt-[13px] min-w-40 rounded-b-md border border-t-0 border-line bg-surface p-1"
     >
       <li
         v-for="locale in locales"

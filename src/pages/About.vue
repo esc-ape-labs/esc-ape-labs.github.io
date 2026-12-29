@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import BrandLine from '../components/BrandLine.vue'
 import ContactSection from '../components/ContactSection.vue'
 import HeadingText from '../components/HeadingText.vue'
 
@@ -20,7 +21,9 @@ const brandParts = [
           <HeadingText :text="t('about.title')" />
         </h1>
 
-        <div class="mt-10 grid gap-14 md:mt-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-20">
+        <BrandLine class="mt-10 md:mt-14" />
+
+        <div class="mt-10 grid gap-14 md:mt-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-20">
           <div>
             <p class="text-xl leading-relaxed md:text-2xl md:leading-relaxed">
               <HeadingText :text="t('about.lead')" />
@@ -59,7 +62,7 @@ const brandParts = [
                   <template v-else>{{ part.label }}</template>
                 </dt>
 
-                <dd class="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+                <dd class="mt-3 text-balance text-[0.9375rem] leading-relaxed text-muted">
                   {{ t(`about.brand.${part.key}`) }}
                 </dd>
               </div>

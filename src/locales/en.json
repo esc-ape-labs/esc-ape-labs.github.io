@@ -204,5 +204,9 @@
     "copy": "Copy address",
     "copied": "Address copied",
     "copyFailed": "Couldn't copy. Please select the address instead."
+  },
+  "notFound": {
+    "message": "We couldn't find that page, so we brought you to the home page.",
+    "dismiss": "Dismiss notice"
   }
 }

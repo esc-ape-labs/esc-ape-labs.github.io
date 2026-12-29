@@ -87,9 +87,11 @@ onBeforeUnmount(() => {
 <template>
   <header
     ref="header"
-    class="sticky top-0 z-50 border-b border-line bg-ground"
+    class="theme-dark sticky top-0 z-50 border-b border-line bg-ground px-4 sm:px-6"
   >
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 md:gap-6">
+    <!-- The side padding is on the header itself, as on every section and the footer, so the logo and
+         the last control stand on the same edges as the page's content. -->
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 py-3 md:gap-6">
 
       <RouterLink
         :to="`/${currentLocale}`"
@@ -155,7 +157,7 @@ onBeforeUnmount(() => {
 
         <RouterLink
           :to="contactLink"
-          class="hidden h-11 items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-accent-bright transition-colors hover:text-ink min-[360px]:inline-flex md:h-10 md:bg-accent md:px-4 md:text-on-accent md:hover:bg-accent-hover md:hover:text-on-accent"
+          class="hidden h-11 items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-accent-bright transition-colors hover:text-ink min-[360px]:inline-flex md:h-10 md:bg-accent md:px-4 md:text-on-accent md:hover:bg-accent-hover md:hover:text-on-accent md:active:translate-y-px"
           @click="goToContact"
         >
           {{ t('navigation.contact') }}
@@ -180,7 +182,7 @@ onBeforeUnmount(() => {
     <nav
       v-show="menuOpen"
       id="mobile-navigation"
-      class="border-t border-line px-4 pb-6 pt-2 sm:px-6 md:hidden"
+      class="-mx-4 border-t border-line px-4 pb-6 pt-2 sm:-mx-6 sm:px-6 md:hidden"
       :aria-label="t('navigation.label')"
     >
       <!-- The logo is the way home on wide screens; the menu names it for phones. -->
@@ -203,7 +205,7 @@ onBeforeUnmount(() => {
 
       <RouterLink
         :to="contactLink"
-        class="mt-6 flex min-h-12 items-center justify-center rounded-md bg-accent px-4 font-semibold text-on-accent"
+        class="mt-6 flex min-h-12 items-center justify-center rounded-md bg-accent px-4 font-semibold text-on-accent active:translate-y-px"
         @click="goToContact"
       >
         {{ t('navigation.contact') }}

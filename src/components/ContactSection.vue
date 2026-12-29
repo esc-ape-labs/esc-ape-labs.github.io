@@ -34,21 +34,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="contact" class="scroll-mt-20 px-4 sm:px-6">
+  <!-- Writing to the studio is what every page leads to, so this is the one block set on a panel of its own. -->
+  <section id="contact" class="scroll-mt-24 px-4 pb-20 sm:px-6 md:pb-28">
     <div class="mx-auto max-w-6xl">
-      <div class="section-rule" aria-hidden="true" />
-
-      <div class="grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
+      <div class="grid gap-12 rounded-xl border border-line bg-surface px-5 py-10 sm:px-8 md:p-12 lg:grid-cols-2 lg:gap-20 lg:p-16">
         <div>
           <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">
             {{ t('contact.title') }}
           </h2>
 
-          <p class="mt-6 leading-relaxed text-muted">
+          <!-- Balanced so a short last line is not left alone; auto-phrase keeps Japanese breaks between phrases. -->
+          <p class="auto-phrase mt-6 text-balance leading-relaxed text-muted">
             {{ t('contact.description') }}
           </p>
 
-          <p class="mt-4 leading-relaxed text-muted">
+          <p class="auto-phrase mt-4 text-balance leading-relaxed text-muted">
             {{ t('contact.include') }}
           </p>
         </div>
@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
         <div class="lg:pt-2">
           <a
             :href="mailto"
-            class="inline-flex min-h-12 items-center gap-2 rounded-md bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+            class="inline-flex min-h-12 items-center gap-2 rounded-md bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover active:translate-y-px"
           >
             <Mail :size="18" aria-hidden="true" />
             {{ t('contact.cta') }}
@@ -72,7 +72,7 @@ onBeforeUnmount(() => {
 
             <button
               type="button"
-              class="inline-flex min-h-11 items-center gap-2 rounded-md border border-line px-3 text-sm transition-colors hover:border-muted"
+              class="inline-flex min-h-11 items-center gap-2 rounded-md border border-muted/50 px-3 text-sm transition-colors hover:border-muted hover:bg-ground active:translate-y-px"
               @click="copyEmail"
             >
               <Check v-if="copyState === 'copied'" :size="16" aria-hidden="true" />
@@ -89,7 +89,8 @@ onBeforeUnmount(() => {
 
           <h3 class="sr-only">{{ t('contact.factsLabel') }}</h3>
 
-          <dl class="mt-6 divide-y divide-line border-y border-line text-sm">
+          <!-- No line under the last row: the panel's own edge follows. -->
+          <dl class="mt-6 divide-y divide-line border-t border-line text-sm">
             <div
               v-for="fact in contactFacts"
               :key="fact"

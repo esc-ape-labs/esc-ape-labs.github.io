@@ -80,6 +80,20 @@ language control goes back to a two-way switch. To turn it off (or on again):
 Japanese pages put Japanese system fonts ahead of the Chinese ones (see
 `src/style.css`), so shared characters are drawn in their Japanese shapes.
 
+## Light and dark
+
+The pages are light; the header and footer are dark. One class decides this:
+`class="theme-light"` on `<html>` in `index.html`. Remove the class and the whole
+site is dark.
+
+The colours for both are in `src/style.css`: the dark set in `@theme`, the light
+set under `html.theme-light`. Anything that must stay dark on a light page
+carries the `theme-dark` class (the header and footer do).
+
+The home banner is one image, drawn in white on black. On light pages it is shown
+in reverse by CSS (`.banner-art` in `src/style.css`), so there is no second file
+to keep in step.
+
 ## Publishing
 
 Every push to `main` is built and published to GitHub Pages by

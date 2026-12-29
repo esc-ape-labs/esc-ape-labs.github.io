@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import BrandLine from '../components/BrandLine.vue'
 import ContactSection from '../components/ContactSection.vue'
 import HeadingText from '../components/HeadingText.vue'
 
@@ -35,9 +36,11 @@ const engagements = ['project', 'consulting', 'maintenance']
           >{{ t(`services.hero.title.${part}`) }}</span>
         </h1>
 
-        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
+        <p class="mt-6 max-w-3xl text-balance text-lg leading-relaxed text-muted">
           {{ t('services.hero.description') }}
         </p>
+
+        <BrandLine class="mt-14 md:mt-20" />
       </div>
     </section>
 
@@ -60,13 +63,14 @@ const engagements = ['project', 'consulting', 'maintenance']
             :key="service.key"
             class="flex flex-col bg-surface p-6 md:p-8 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"
           >
-            <p class="text-2xl font-semibold tracking-tight">
+            <!-- One heading per card: the stage. The service's name under it is set as text, not as a second heading. -->
+            <h3 class="text-2xl font-semibold tracking-tight">
               {{ t(`services.verbs.${service.verb}`) }}
-            </p>
-
-            <h3 class="mt-6 text-lg font-semibold leading-snug">
-              {{ t(`services.items.${service.key}.title`) }}
             </h3>
+
+            <p class="mt-6 text-lg leading-snug">
+              {{ t(`services.items.${service.key}.title`) }}
+            </p>
 
             <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">
               {{ t(`services.items.${service.key}.description`) }}
@@ -81,9 +85,10 @@ const engagements = ['project', 'consulting', 'maintenance']
           </article>
         </div>
 
-        <!-- Extension service: deliberately lighter than the core panel -->
-        <article class="mt-6 grid gap-4 rounded-xl border border-dashed border-line p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] md:items-baseline md:gap-8 md:p-8">
-          <div>
+        <!-- Extension service: deliberately lighter than the core panel (an outline with no fill), on the
+             same three columns, so its text starts where the cards' text does. -->
+        <article class="mt-6 grid gap-4 rounded-xl border border-line p-6 md:p-8 lg:grid-cols-3 lg:items-baseline lg:gap-px lg:p-0">
+          <div class="lg:p-8">
             <h3 class="text-lg font-semibold leading-snug">
               {{ t('services.items.frontend.title') }}
             </h3>
@@ -93,11 +98,11 @@ const engagements = ['project', 'consulting', 'maintenance']
             </p>
           </div>
 
-          <p class="text-[0.9375rem] leading-relaxed text-muted">
+          <p class="text-[0.9375rem] leading-relaxed text-muted lg:p-8">
             {{ t('services.items.frontend.description') }}
           </p>
 
-          <dl class="text-sm">
+          <dl class="text-sm lg:p-8">
             <dt class="text-muted">{{ t('services.toolsLabel') }}</dt>
             <dd class="mt-1">{{ t('services.items.frontend.tools') }}</dd>
           </dl>
@@ -115,22 +120,23 @@ const engagements = ['project', 'consulting', 'maintenance']
             {{ t('services.security.label') }}
           </h2>
 
+          <!-- Left: the argument in one line, clearly smaller than the section's heading, then what we
+               offer, at full strength. Right: why it matters, quieter, as on the rest of the site.
+               On a narrow screen they come in that order. -->
           <div class="mt-8 grid gap-8 md:mt-10 lg:grid-cols-2 lg:gap-16">
-            <!-- The argument in one line, set large beside the explanation. -->
-            <p class="text-balance text-2xl leading-[1.4] md:text-3xl md:leading-[1.35]">
-              <HeadingText :text="t('services.security.title')" />
-            </p>
+            <div>
+              <p class="text-balance text-xl leading-[1.5] md:text-2xl md:leading-[1.45]">
+                <HeadingText :text="t('services.security.title')" />
+              </p>
 
-            <!-- What we offer first, at full strength; why it matters under it, quieter, as on the rest of the site. -->
-            <div class="max-w-2xl space-y-5 leading-relaxed">
-              <p>
+              <p class="mt-5 max-w-2xl leading-relaxed">
                 {{ t('services.security.offer') }}
               </p>
-
-              <p class="text-muted">
-                {{ t('services.security.why') }}
-              </p>
             </div>
+
+            <p class="max-w-2xl leading-relaxed text-muted lg:pt-1">
+              {{ t('services.security.why') }}
+            </p>
           </div>
 
           <ol class="mt-12 grid gap-x-8 md:mt-16 md:grid-cols-3">
@@ -150,12 +156,11 @@ const engagements = ['project', 'consulting', 'maintenance']
             </li>
           </ol>
 
-          <!-- What the service does not cover. Part of the offer, so it is set as ordinary text, not as fine print. -->
-          <div class="mt-8 border-t border-line pt-6 md:mt-12">
-            <p class="max-w-3xl text-[0.9375rem] leading-relaxed">
-              {{ t('services.security.scope') }}
-            </p>
-          </div>
+          <!-- What the service does not cover. Part of the offer, so it is set as ordinary text, not as fine print.
+               Set off by space, with no line of its own: under a line it read as a fourth step. -->
+          <p class="mt-10 max-w-3xl text-balance text-[0.9375rem] leading-relaxed md:mt-14">
+            {{ t('services.security.scope') }}
+          </p>
         </div>
       </div>
     </section>
@@ -170,11 +175,7 @@ const engagements = ['project', 'consulting', 'maintenance']
             {{ t('engagement.title') }}
           </h2>
 
-          <p class="mt-4 max-w-2xl leading-relaxed text-muted">
-            {{ t('engagement.description') }}
-          </p>
-
-          <ul class="mt-12 divide-y divide-line border-y border-line">
+          <ul class="mt-12 divide-y divide-line border-t border-line">
             <li
               v-for="item in engagements"
               :key="item"
@@ -189,6 +190,11 @@ const engagements = ['project', 'consulting', 'maintenance']
               </p>
             </li>
           </ul>
+
+          <!-- The invitation to write comes last, straight above the contact block, so the section does not end on what is not offered. -->
+          <p class="mt-10 max-w-2xl leading-relaxed md:mt-12">
+            {{ t('engagement.description') }}
+          </p>
         </div>
       </div>
     </section>
